@@ -31,7 +31,7 @@ describe("SUDADERA COPENHAGEN", () => {
   const sud = getProduct("sudadera-copenhagen")!;
 
   it("is listed as the second product of the catalog", () => {
-    expect(products[1].slug).toBe("sudadera-copenhagen");
+    expect(products[1]?.slug).toBe("sudadera-copenhagen");
   });
 
   it("opens on Hacoo with the exact affiliate link", () => {
