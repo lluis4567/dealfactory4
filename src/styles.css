@@ -171,3 +171,32 @@
   color: var(--color-accent-foreground);
   border-radius: var(--radius-xl);
 }
+
+/* Copy-to-clipboard button used for the DF14 code */
+@utility copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+  &:hover {
+    background-color: color-mix(in oklab, var(--color-primary) 86%, var(--color-foreground));
+    box-shadow: var(--shadow-lift);
+    transform: translateY(-1px);
+  }
+  &:focus-visible {
+    outline: 3px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}

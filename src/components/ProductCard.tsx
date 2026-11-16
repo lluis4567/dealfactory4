@@ -31,7 +31,8 @@ export function ProductCard({ product }: { product: Product }) {
         <p className="line-clamp-2 text-sm text-muted-foreground">{product.summary}</p>
         <div className="mt-auto flex items-center justify-between pt-3">
           <span className="text-xs text-muted-foreground">
-            {product.links.length} plataformas ·{" "}
+            {product.links.length}{" "}
+            {product.links.length === 1 ? "plataforma" : "plataformas"} ·{" "}
             {product.links.map((l) => PLATFORMS[l.platform].name).join(", ")}
           </span>
           <ArrowUpRight className="size-5 shrink-0 text-primary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

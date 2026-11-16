@@ -1,8 +1,40 @@
-import { ArrowUpRight, Ticket } from "lucide-react";
-import { COMMISSION_NOTICE, PLATFORMS, getPromoCode, type Product } from "@/data/products";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Check, Copy, Ticket } from "lucide-react";
+import {
+  COMMISSION_NOTICE,
+  PLATFORMS,
+  PROMO_NOTE,
+  getPromoCode,
+  type Product,
+} from "@/data/products";
 
 export function PlatformLinks({ product }: { product: Product }) {
   const promo = getPromoCode(product);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return;
+    const timer = window.setTimeout(() => setCopied(false), 2400);
+    return () => window.clearTimeout(timer);
+  }, [copied]);
+
+  async function copyCode() {
+    if (!promo) return;
+    try {
+      await navigator.clipboard.writeText(promo);
+    } catch {
+      const field = document.createElement("textarea");
+      field.value = promo;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      document.execCommand("copy");
+      document.body.removeChild(field);
+    }
+    setCopied(true);
+  }
 
   return (
     <section aria-labelledby="donde-comprar" className="flex flex-col gap-3">
@@ -26,12 +58,29 @@ export function PlatformLinks({ product }: { product: Product }) {
       </ul>
 
       {promo && (
-        <div className="promo-ticket flex items-center gap-3 p-4">
-          <Ticket className="size-5 shrink-0" aria-hidden />
-          <p className="text-sm">
-            Usa el código <strong className="font-display text-base tracking-wider">{promo}</strong>{" "}
-            en Hacoo o Yepexpress.
+        <div className="promo-ticket flex flex-col gap-3 p-4">
+          <div className="flex items-center gap-3">
+            <Ticket className="size-5 shrink-0" aria-hidden />
+            <p className="text-sm">
+              Usa el código <strong className="font-display text-base tracking-wider">{promo}</strong>{" "}
+              en Hacoo o Yepexpress.
+            </p>
+          </div>
+
+          <button type="button" onClick={copyCode} className="copy-btn">
+            {copied ? (
+              <Check className="size-4 shrink-0" aria-hidden />
+            ) : (
+              <Copy className="size-4 shrink-0" aria-hidden />
+            )}
+            Copiar código {promo}
+          </button>
+
+          <p aria-live="polite" className="sr-only">
+            {copied ? "Código copiado" : ""}
           </p>
+
+          <p className="text-xs text-muted-foreground">{PROMO_NOTE}</p>
         </div>
       )}
 
