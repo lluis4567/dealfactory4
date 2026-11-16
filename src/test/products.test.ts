@@ -27,6 +27,29 @@ describe("Zapatillas · varios modelos", () => {
   });
 });
 
+describe("SUDADERA COPENHAGEN", () => {
+  const sud = getProduct("sudadera-copenhagen")!;
+
+  it("is listed as the second product of the catalog", () => {
+    expect(products[1].slug).toBe("sudadera-copenhagen");
+  });
+
+  it("opens on Hacoo with the exact affiliate link", () => {
+    expect(sud.links).toEqual([{ platform: "hacoo", url: "https://c.onlyaff.app/eipMC5" }]);
+  });
+
+  it("shows the DF14 code because it is on Hacoo", () => {
+    expect(getPromoCode(sud)).toBe("DF14");
+  });
+
+  it("has a page at /producto/sudadera-copenhagen", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/producto/sudadera-copenhagen").at(-1)?.routeId).toBe(
+      "/producto/$slug",
+    );
+  });
+});
+
 describe("DF14 code", () => {
   it("shows DF14 when the product is on Hacoo", () => {
     expect(getPromoCode({ links: [{ platform: "hacoo", url: "https://hacoo.com/x" }] })).toBe("DF14");
