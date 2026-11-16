@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Catalog data lives in `src/data/products.ts` (local, typed) and is the only source pages read from; swap its getters for a backend later without touching pages.
+- Product photos are CDN asset pointers under `src/assets/products/`; the first image of a product is its main photo, the rest form its gallery.
+- Outbound platform links open in a new tab with `rel="noopener sponsored nofollow"` and must be stored verbatim (referral params intact).
