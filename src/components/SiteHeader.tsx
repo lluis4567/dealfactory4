@@ -1,0 +1,35 @@
+import { Link } from "@tanstack/react-router";
+
+export function SiteHeader() {
+  return (
+    <header className="sticky top-0 z-30 border-b bg-background/85 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <Link to="/" className="flex items-center gap-2" aria-label="DealFactory4, inicio">
+          <span className="grid size-8 place-items-center rounded-lg bg-primary font-display text-sm font-bold text-primary-foreground">
+            D4
+          </span>
+          <span className="font-display text-lg font-bold tracking-tight">DealFactory4</span>
+        </Link>
+        <Link
+          to="/"
+          className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+        >
+          Catálogo
+        </Link>
+      </div>
+    </header>
+  );
+}
+
+export function SiteFooter() {
+  return (
+    <footer className="mt-20 border-t">
+      <div className="mx-auto max-w-6xl px-4 py-8 text-sm text-muted-foreground sm:px-6">
+        <p>
+          DealFactory4 es un catálogo de enlaces. Las compras se realizan en las plataformas
+          externas.
+        </p>
+      </div>
+    </footer>
+  );
+}
