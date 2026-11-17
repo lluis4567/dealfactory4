@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { ArrowUpRight, Check, Copy, Ticket } from "lucide-react";
 import {
   COMMISSION_NOTICE,
@@ -7,6 +7,32 @@ import {
   getPromoCode,
   type Product,
 } from "@/data/products";
+
+/**
+ * Opens a platform link in a new tab. If the browser blocks the new tab
+ * (common inside embedded previews), the same tab navigates instead, so the
+ * visitor still reaches the platform.
+ */
+function openPlatformLink(event: MouseEvent<HTMLAnchorElement>, url: string) {
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
+    return;
+  }
+
+  event.preventDefault();
+  const opened = window.open(url, "_blank");
+  if (!opened) {
+    window.location.href = url;
+    return;
+  }
+  opened.opener = null;
+}
 
 export function PlatformLinks({ product }: { product: Product }) {
   const promo = getPromoCode(product);
@@ -48,6 +74,7 @@ export function PlatformLinks({ product }: { product: Product }) {
               href={link.url}
               target="_blank"
               rel="noopener sponsored nofollow"
+              onClick={(event) => openPlatformLink(event, link.url)}
               className="platform-btn"
             >
               <span>Ver en {PLATFORMS[link.platform].name}</span>
