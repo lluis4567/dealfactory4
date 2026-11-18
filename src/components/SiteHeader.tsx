@@ -1,6 +1,12 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 
 export function SiteHeader() {
+  // The catalog link only helps inside a product page; on the catalog itself it
+  // would just point at the page already open.
+  const onCatalogHome = useRouterState({
+    select: (state) => state.location.pathname === "/",
+  });
+
   return (
     <header className="sticky top-0 z-30 border-b bg-background/85 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
@@ -10,12 +16,14 @@ export function SiteHeader() {
           </span>
           <span className="font-display text-lg font-bold tracking-tight">DealFactory4</span>
         </Link>
-        <Link
-          to="/"
-          className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-        >
-          Catálogo
-        </Link>
+        {!onCatalogHome && (
+          <Link
+            to="/"
+            className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+          >
+            Catálogo
+          </Link>
+        )}
       </div>
     </header>
   );
