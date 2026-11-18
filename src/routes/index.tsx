@@ -5,7 +5,7 @@ import { Search, X } from "lucide-react";
 import { z } from "zod";
 import { ProductCard } from "@/components/ProductCard";
 import { categoriesQuery, productsQuery } from "@/data/catalog.functions";
-import { categoriesWithProducts, filterProducts } from "@/data/catalog-filter";
+import { filterProducts } from "@/data/catalog-filter";
 
 const catalogSearchSchema = z.object({
   q: fallback(z.string(), "").optional(),
@@ -65,7 +65,7 @@ function Index() {
   const categoria = search.categoria ?? "";
   const navigate = useNavigate({ from: "/" });
 
-  const categories = categoriesWithProducts(allCategories, products);
+  const categories = allCategories;
   const activeCategory = categories.includes(categoria) ? categoria : "";
   const results = filterProducts(products, { query: q, category: activeCategory });
   const filtering = q.trim() !== "" || activeCategory !== "";
@@ -125,25 +125,21 @@ function Index() {
             )}
           </div>
 
-          {categories.length > 0 && (
-            <div
-              role="group"
-              aria-label="Categorías"
-              className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
+          <label className="flex flex-col gap-1.5 sm:max-w-xs">
+            <span className="eyebrow">Categoría</span>
+            <select
+              value={activeCategory}
+              onChange={(e) => setSearch({ categoria: e.target.value })}
+              className="search-input cursor-pointer px-4"
             >
-              {["", ...categories].map((c) => (
-                <button
-                  key={c || "todos"}
-                  type="button"
-                  aria-pressed={activeCategory === c}
-                  onClick={() => setSearch({ categoria: c })}
-                  className="category-chip"
-                >
-                  {c || "Todos"}
-                </button>
+              <option value="">Todos</option>
+              {categories.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
               ))}
-            </div>
-          )}
+            </select>
+          </label>
         </div>
 
         <div className="mb-5 flex items-baseline justify-between">
