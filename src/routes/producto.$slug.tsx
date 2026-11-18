@@ -1,12 +1,13 @@
-import { Link, createFileRoute, notFound } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { Link, createFileRoute, notFound, useRouter } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { PlatformLinks } from "@/components/PlatformLinks";
 import { ProductGallery } from "@/components/ProductGallery";
-import { getProduct } from "@/data/products";
+import { productQuery } from "@/data/catalog.functions";
 
 export const Route = createFileRoute("/producto/$slug")({
-  loader: ({ params }) => {
-    const product = getProduct(params.slug);
+  loader: async ({ context, params }) => {
+    const product = await context.queryClient.ensureQueryData(productQuery(params.slug));
     if (!product) throw notFound();
     return { product };
   },
@@ -35,11 +36,30 @@ export const Route = createFileRoute("/producto/$slug")({
       </Link>
     </main>
   ),
+  errorComponent: ProductError,
   component: ProductPage,
 });
 
+function ProductError() {
+  const router = useRouter();
+  return (
+    <main className="mx-auto max-w-6xl px-4 py-20 text-center sm:px-6">
+      <h1 className="text-2xl font-bold">No se pudo cargar el producto</h1>
+      <button
+        type="button"
+        onClick={() => router.invalidate()}
+        className="mt-4 font-semibold text-primary"
+      >
+        Reintentar
+      </button>
+    </main>
+  );
+}
+
 function ProductPage() {
-  const { product } = Route.useLoaderData();
+  const { slug } = Route.useParams();
+  const { data: product } = useSuspenseQuery(productQuery(slug));
+  if (!product) return null;
 
   return (
     <main className="mx-auto max-w-6xl px-4 sm:px-6">

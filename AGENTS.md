@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Catalog data lives in `src/data/products.ts` (local, typed) and is the only source pages read from; swap its getters for a backend later without touching pages.
-- Product photos are CDN asset pointers under `src/assets/products/`; the first image of a product is its main photo, the rest form its gallery.
+- Catalog data lives in the Supabase `products` table (one row per product page, one nullable `<platform>_url` column per platform) so admins can edit products in one place; pages read it only through `src/data/catalog.functions.ts`, and `rowToProduct` in `src/data/products.ts` is the single mapping from row to page data (platform order, DF14 rule).
+- Visitors read only `published` products through a publishable-key server client; writes are admin-only via `has_role(auth.uid(), 'admin')` RLS.
+- Product photos are CDN asset URLs stored in the row's `images` array (pointers kept under `src/assets/products/`); the first image of a product is its main photo, the rest form its gallery.
 - Outbound platform links open in a new tab with `rel="noopener sponsored nofollow"` and must be stored verbatim (referral params intact).

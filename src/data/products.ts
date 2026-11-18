@@ -1,21 +1,31 @@
-import zap1 from "@/assets/products/zapatillas-1.jpg.asset.json";
-import zap2 from "@/assets/products/zapatillas-2.jpg.asset.json";
-import zap3 from "@/assets/products/zapatillas-3.jpg.asset.json";
-import zap4 from "@/assets/products/zapatillas-4.jpg.asset.json";
-import sudadera1 from "@/assets/products/sudadera-copenhagen-1.jpg.asset.json";
+/**
+ * Catalog types and rules. Product rows live in the Supabase `products` table
+ * (one row per product page, one link column per platform); `rowToProduct`
+ * turns a row into what the pages render.
+ */
 
-export type PlatformId = "hipobuy" | "oopbuy" | "gtbuy" | "usfans" | "hacoo" | "yepexpress";
+export type PlatformId = "hacoo" | "yepexpress" | "hipobuy" | "oopbuy" | "gtbuy" | "usfans";
 
 export const PLATFORMS: Record<PlatformId, { name: string }> = {
+  hacoo: { name: "Hacoo" },
+  yepexpress: { name: "Yepexpress" },
   hipobuy: { name: "Hipobuy" },
   oopbuy: { name: "Oopbuy" },
   gtbuy: { name: "GTBuy" },
   usfans: { name: "USFans" },
-  hacoo: { name: "Hacoo" },
-  yepexpress: { name: "Yepexpress" },
 };
 
-/** Discount code shown only when a product is sold on one of CODE_PLATFORMS. */
+/** Button order on a product page. */
+export const PLATFORM_ORDER: PlatformId[] = [
+  "hacoo",
+  "yepexpress",
+  "hipobuy",
+  "oopbuy",
+  "gtbuy",
+  "usfans",
+];
+
+/** Discount code shown (once) only when a product is sold on one of CODE_PLATFORMS. */
 export const PROMO_CODE = "DF14";
 export const CODE_PLATFORMS: PlatformId[] = ["hacoo", "yepexpress"];
 
@@ -37,59 +47,37 @@ export type Product = {
   links: ProductLink[];
 };
 
-export const products: Product[] = [
-  {
-    slug: "zapatillas-varios-modelos",
-    title: "Zapatillas · varios modelos",
-    category: "Calzado",
-    summary: "Cuatro combinaciones de color: blanco y negro, dorado, negro total y monograma.",
-    description:
-      "Zapatillas de estilo running con suela gruesa y logotipo lateral. Disponibles en varios modelos y colores; elige el tuyo en la plataforma que prefieras.",
-    images: [
-      { src: zap1.url, alt: "Zapatillas blancas con detalles negros, vista lateral" },
-      { src: zap2.url, alt: "Zapatillas blancas con detalles dorados y plateados" },
-      { src: zap3.url, alt: "Zapatillas negras de malla con suela gris" },
-      { src: zap4.url, alt: "Zapatillas blancas con monograma y detalles negros" },
-    ],
-    links: [
-      {
-        platform: "hipobuy",
-        url: "https://hipobuy.com/product/weidian/7790155488?inviteCode=D22ASII6V",
-      },
-      {
-        platform: "oopbuy",
-        url: "https://oopbuy.com/product/2/7790155488?inviteCode=4VU2L6Z4L",
-      },
-      {
-        platform: "gtbuy",
-        url: "https://gtbuy.com/product/WEIDIAN/7790155488?inviteCode=I99QDVTR9",
-      },
-      {
-        platform: "usfans",
-        url: "https://www.usfans.com/product/3/7790155488?ref=MZHXVR",
-      },
-    ],
-  },
-  {
-    slug: "sudadera-copenhagen",
-    title: "SUDADERA COPENHAGEN",
-    category: "Ropa",
-    summary:
-      "Sudadera con capucha color ciruela, corte holgado y estampado «Copenhagen» en la espalda.",
-    description:
-      "Sudadera de punto grueso con capucha, hombro caído y puños y bajo acanalados. En la parte trasera lleva el nombre de Copenhague en grande, junto a «Nørrebro 2010», «SCANDINAVIAN DEPT.» y el lema «Creativity never asks for permission.».",
-    images: [
-      {
-        src: sudadera1.url,
-        alt: "Sudadera color ciruela, vista trasera, con capucha y estampado «Copenhagen» en la espalda",
-      },
-    ],
-    links: [{ platform: "hacoo", url: "https://c.onlyaff.app/eipMC5" }],
-  },
-];
+/** Columns read from the `products` table. */
+export const PRODUCT_COLUMNS =
+  "slug, title, category, summary, description, images, image_alts, hacoo_url, yepexpress_url, hipobuy_url, oopbuy_url, gtbuy_url, usfans_url";
 
-export function getProduct(slug: string): Product | undefined {
-  return products.find((p) => p.slug === slug);
+export type ProductRow = {
+  slug: string;
+  title: string;
+  category: string;
+  summary: string;
+  description: string;
+  images: string[];
+  image_alts: string[];
+} & { [P in PlatformId as `${P}_url`]: string | null };
+
+export function rowToProduct(row: ProductRow): Product {
+  const photos = row.images.filter((src) => src.trim() !== "");
+  return {
+    slug: row.slug,
+    title: row.title,
+    category: row.category,
+    summary: row.summary,
+    description: row.description,
+    images: photos.map((src, i) => ({
+      src,
+      alt: row.image_alts[i]?.trim() || `${row.title}, foto ${i + 1}`,
+    })),
+    links: PLATFORM_ORDER.flatMap((platform) => {
+      const url = row[`${platform}_url`]?.trim();
+      return url ? [{ platform, url }] : [];
+    }),
+  };
 }
 
 export function getPromoCode(product: Pick<Product, "links">): string | null {

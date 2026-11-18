@@ -1,6 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { ProductCard } from "@/components/ProductCard";
-import { products } from "@/data/products";
+import { productsQuery } from "@/data/catalog.functions";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -20,10 +21,30 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(productsQuery()),
+  errorComponent: CatalogError,
+  notFoundComponent: () => <p className="p-10 text-center">No hay productos.</p>,
   component: Index,
 });
 
+function CatalogError() {
+  const router = useRouter();
+  return (
+    <main className="mx-auto max-w-6xl px-4 py-20 text-center sm:px-6">
+      <h1 className="text-2xl font-bold">No se pudo cargar el catálogo</h1>
+      <button
+        type="button"
+        onClick={() => router.invalidate()}
+        className="mt-4 font-semibold text-primary"
+      >
+        Reintentar
+      </button>
+    </main>
+  );
+}
+
 function Index() {
+  const { data: products } = useSuspenseQuery(productsQuery());
   return (
     <main className="mx-auto max-w-6xl px-4 sm:px-6">
       <section className="py-10 sm:py-16">
