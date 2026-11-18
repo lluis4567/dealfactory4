@@ -200,3 +200,56 @@
     outline-offset: 2px;
   }
 }
+
+/* Catalog name search box */
+@utility search-input {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0 3rem 0 3rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-card);
+  color: var(--color-foreground);
+  font-size: 1rem;
+  box-shadow: var(--shadow-card);
+  &::placeholder {
+    color: var(--color-muted-foreground);
+  }
+  &::-webkit-search-cancel-button {
+    display: none;
+  }
+  &:focus-visible {
+    outline: 3px solid var(--color-ring);
+    outline-offset: 1px;
+  }
+}
+
+/* Category filter pill; aria-pressed marks the selected one */
+@utility category-chip {
+  flex-shrink: 0;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 9999px;
+  background-color: var(--color-card);
+  color: var(--color-foreground);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
+  &:hover {
+    border-color: var(--color-foreground);
+  }
+  &[aria-pressed="true"] {
+    background-color: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-ink-foreground);
+  }
+  &:focus-visible {
+    outline: 3px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}

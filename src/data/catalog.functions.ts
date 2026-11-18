@@ -52,6 +52,21 @@ export const getProductBySlug = createServerFn({ method: "GET" })
     return row ? rowToProduct(row) : null;
   });
 
+export const listCategories = createServerFn({ method: "GET" }).handler(
+  async (): Promise<string[]> => {
+    const { data, error } = await publicClient()
+      .from("categories")
+      .select("name")
+      .order("position")
+      .order("name");
+    if (error) throw new Error(`No se pudieron cargar las categorías: ${error.message}`);
+    return data.map((c) => c.name);
+  },
+);
+
+export const categoriesQuery = () =>
+  queryOptions({ queryKey: ["categories"], queryFn: () => listCategories() });
+
 export const productsQuery = () =>
   queryOptions({ queryKey: ["products"], queryFn: () => listProducts() });
 

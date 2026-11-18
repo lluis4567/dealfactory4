@@ -1,7 +1,16 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute, useRouter } from "@tanstack/react-router";
+import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router";
+import { zodValidator, fallback } from "@tanstack/zod-adapter";
+import { Search, X } from "lucide-react";
+import { z } from "zod";
 import { ProductCard } from "@/components/ProductCard";
-import { productsQuery } from "@/data/catalog.functions";
+import { categoriesQuery, productsQuery } from "@/data/catalog.functions";
+import { categoriesWithProducts, filterProducts } from "@/data/catalog-filter";
+
+const catalogSearchSchema = z.object({
+  q: fallback(z.string(), "").optional(),
+  categoria: fallback(z.string(), "").optional(),
+});
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -21,7 +30,12 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(productsQuery()),
+  validateSearch: zodValidator(catalogSearchSchema),
+  loader: ({ context }) =>
+    Promise.all([
+      context.queryClient.ensureQueryData(productsQuery()),
+      context.queryClient.ensureQueryData(categoriesQuery()),
+    ]),
   errorComponent: CatalogError,
   notFoundComponent: () => <p className="p-10 text-center">No hay productos.</p>,
   component: Index,
@@ -45,6 +59,31 @@ function CatalogError() {
 
 function Index() {
   const { data: products } = useSuspenseQuery(productsQuery());
+  const { data: allCategories } = useSuspenseQuery(categoriesQuery());
+  const search = Route.useSearch();
+  const q = search.q ?? "";
+  const categoria = search.categoria ?? "";
+  const navigate = useNavigate({ from: "/" });
+
+  const categories = categoriesWithProducts(allCategories, products);
+  const activeCategory = categories.includes(categoria) ? categoria : "";
+  const results = filterProducts(products, { query: q, category: activeCategory });
+  const filtering = q.trim() !== "" || activeCategory !== "";
+
+  // Empty values are dropped so the address stays clean ("/" instead of "/?q=").
+  const setSearch = (next: { q?: string; categoria?: string }) =>
+    navigate({
+      search: (prev) => {
+        const merged = { q: prev.q ?? "", categoria: prev.categoria ?? "", ...next };
+        return {
+          ...(merged.q ? { q: merged.q } : {}),
+          ...(merged.categoria ? { categoria: merged.categoria } : {}),
+        };
+      },
+      replace: true,
+      resetScroll: false,
+    });
+
   return (
     <main className="mx-auto max-w-6xl px-4 sm:px-6">
       <section className="py-10 sm:py-16">
@@ -59,23 +98,89 @@ function Index() {
       </section>
 
       <section aria-labelledby="productos">
+        <div className="mb-6 flex flex-col gap-4">
+          <div className="relative">
+            <Search
+              aria-hidden
+              className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
+            />
+            <input
+              type="search"
+              value={q}
+              onChange={(e) => setSearch({ q: e.target.value })}
+              placeholder="Buscar por nombre"
+              aria-label="Buscar por nombre"
+              autoComplete="off"
+              className="search-input"
+            />
+            {q && (
+              <button
+                type="button"
+                onClick={() => setSearch({ q: "" })}
+                aria-label="Borrar búsqueda"
+                className="absolute right-2 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
+              >
+                <X className="size-4" />
+              </button>
+            )}
+          </div>
+
+          {categories.length > 0 && (
+            <div
+              role="group"
+              aria-label="Categorías"
+              className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
+            >
+              {["", ...categories].map((c) => (
+                <button
+                  key={c || "todos"}
+                  type="button"
+                  aria-pressed={activeCategory === c}
+                  onClick={() => setSearch({ categoria: c })}
+                  className="category-chip"
+                >
+                  {c || "Todos"}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
         <div className="mb-5 flex items-baseline justify-between">
           <h2 id="productos" className="text-xl font-bold sm:text-2xl">
-            Productos
+            {activeCategory || "Productos"}
           </h2>
-          <span className="text-sm text-muted-foreground">
-            {products.length} {products.length === 1 ? "producto" : "productos"}
+          <span className="text-sm text-muted-foreground" aria-live="polite">
+            {results.length} {results.length === 1 ? "producto" : "productos"}
           </span>
         </div>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {products.map((p) => (
-            <ProductCard key={p.slug} product={p} />
-          ))}
-          <div className="hidden flex-col items-center justify-center rounded-2xl border-2 border-dashed p-8 text-center sm:flex">
-            <p className="font-display text-lg font-bold">Más productos muy pronto</p>
-            <p className="mt-1 text-sm text-muted-foreground">Estamos preparando nuevas fichas.</p>
+
+        {results.length === 0 ? (
+          <div className="rounded-2xl border-2 border-dashed px-6 py-14 text-center">
+            <p className="font-display text-lg font-bold">No se encontraron productos</p>
+            <button
+              type="button"
+              onClick={() => setSearch({ q: "", categoria: "" })}
+              className="mt-3 text-sm font-semibold text-primary"
+            >
+              Ver todo el catálogo
+            </button>
           </div>
-        </div>
+        ) : (
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {results.map((p) => (
+              <ProductCard key={p.slug} product={p} />
+            ))}
+            {!filtering && (
+              <div className="hidden flex-col items-center justify-center rounded-2xl border-2 border-dashed p-8 text-center sm:flex">
+                <p className="font-display text-lg font-bold">Más productos muy pronto</p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Estamos preparando nuevas fichas.
+                </p>
+              </div>
+            )}
+          </div>
+        )}
       </section>
     </main>
   );
