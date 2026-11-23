@@ -6,8 +6,14 @@ function product(slug: string, title: string, category: string): Product {
   return { slug, title, category, summary: "", description: "", images: [], links: [] };
 }
 
-const zapatillas = product("zapatillas-varios-modelos", "Zapatillas · varios modelos", "Calzado");
-const sudadera = product("sudadera-copenhagen", "SUDADERA COPENHAGEN", "Sudaderas");
+const zapatillas: Product = {
+  ...product("zapatillas-varios-modelos", "Zapatillas · varios modelos", "Calzado"),
+  links: [{ platform: "hipobuy", url: "https://hipobuy.com/producto" }],
+};
+const sudadera: Product = {
+  ...product("sudadera-copenhagen", "SUDADERA COPENHAGEN", "Sudaderas"),
+  links: [{ platform: "hacoo", url: "https://hacoo.com/producto" }],
+};
 const jersey = product("jersey-punto", "Jersey de punto acanalado", "Jerséis y cárdigans");
 const all = [zapatillas, sudadera, jersey];
 
@@ -15,49 +21,110 @@ const slugs = (list: Product[]) => list.map((p) => p.slug);
 
 describe("Buscar por nombre", () => {
   it("finds the sweatshirt when searching «Copenhagen»", () => {
-    expect(slugs(filterProducts(all, { query: "Copenhagen", category: "" }))).toEqual([
-      "sudadera-copenhagen",
-    ]);
+    expect(
+      slugs(filterProducts(all, { query: "Copenhagen", category: "", platform: "" })),
+    ).toEqual(["sudadera-copenhagen"]);
   });
 
   it("matches partial words typed in lowercase", () => {
-    expect(slugs(filterProducts(all, { query: "copen", category: "" }))).toEqual([
+    expect(slugs(filterProducts(all, { query: "copen", category: "", platform: "" }))).toEqual([
       "sudadera-copenhagen",
     ]);
   });
 
   it("matches without accents in either direction", () => {
-    expect(slugs(filterProducts([product("c", "Camisón de algodón", "Pijamas y ropa de casa")], { query: "camison", category: "" }))).toEqual(["c"]);
-    expect(slugs(filterProducts(all, { query: "zapatíllas", category: "" }))).toEqual([
+    expect(
+      slugs(
+        filterProducts([product("c", "Camisón de algodón", "Pijamas y ropa de casa")], {
+          query: "camison",
+          category: "",
+          platform: "",
+        }),
+      ),
+    ).toEqual(["c"]);
+    expect(slugs(filterProducts(all, { query: "zapatíllas", category: "", platform: "" }))).toEqual([
       "zapatillas-varios-modelos",
     ]);
   });
 
   it("returns nothing when no name matches", () => {
-    expect(filterProducts(all, { query: "bolso", category: "" })).toEqual([]);
+    expect(filterProducts(all, { query: "bolso", category: "", platform: "" })).toEqual([]);
   });
 });
 
 describe("Filtro por categoría", () => {
   it("«Calzado» shows the sneakers", () => {
-    expect(slugs(filterProducts(all, { query: "", category: "Calzado" }))).toEqual([
+    expect(slugs(filterProducts(all, { query: "", category: "Calzado", platform: "" }))).toEqual([
       "zapatillas-varios-modelos",
     ]);
   });
 
   it("works together with the name search", () => {
-    expect(filterProducts(all, { query: "copenhagen", category: "Calzado" })).toEqual([]);
-    expect(slugs(filterProducts(all, { query: "copenhagen", category: "Sudaderas" }))).toEqual([
-      "sudadera-copenhagen",
-    ]);
+    expect(
+      filterProducts(all, { query: "copenhagen", category: "Calzado", platform: "" }),
+    ).toEqual([]);
+    expect(
+      slugs(filterProducts(all, { query: "copenhagen", category: "Sudaderas", platform: "" })),
+    ).toEqual(["sudadera-copenhagen"]);
   });
 
   it("«Todos» (no category) shows every product", () => {
-    expect(filterProducts(all, { query: "", category: "" })).toHaveLength(3);
+    expect(filterProducts(all, { query: "", category: "", platform: "" })).toHaveLength(3);
   });
 
   it("only lists categories that already have products, in catalog order", () => {
     const catalog = ["Camisetas y tops", "Sudaderas", "Jerséis y cárdigans", "Calzado", "Accesorios"];
     expect(categoriesWithProducts(catalog, [zapatillas, sudadera])).toEqual(["Sudaderas", "Calzado"]);
+  });
+});
+
+describe("Filtro por plataforma", () => {
+  it("«Agentes chinos» shows products available on an agent and excludes Hacoo-only products", () => {
+    expect(
+      slugs(filterProducts([zapatillas, sudadera], { query: "", category: "", platform: "agentes" })),
+    ).toEqual(["zapatillas-varios-modelos"]);
+  });
+
+  it("«Hacoo» shows only products with a Hacoo link", () => {
+    const yepexpress: Product = {
+      ...product("producto-yepexpress", "Producto Yepexpress", "Accesorios"),
+      links: [{ platform: "yepexpress", url: "https://yepexpress.com/producto" }],
+    };
+    expect(
+      slugs(
+        filterProducts([zapatillas, sudadera, yepexpress], {
+          query: "",
+          category: "",
+          platform: "hacoo",
+        }),
+      ),
+    ).toEqual(["sudadera-copenhagen"]);
+  });
+
+  it("a mixed product appears in both platform filters", () => {
+    const mixed: Product = {
+      ...product("producto-mixto", "Producto mixto", "Accesorios"),
+      links: [
+        { platform: "hacoo", url: "https://hacoo.com/producto" },
+        { platform: "gtbuy", url: "https://gtbuy.com/producto" },
+      ],
+    };
+    expect(slugs(filterProducts([mixed], { query: "", category: "", platform: "agentes" }))).toEqual([
+      "producto-mixto",
+    ]);
+    expect(slugs(filterProducts([mixed], { query: "", category: "", platform: "hacoo" }))).toEqual([
+      "producto-mixto",
+    ]);
+  });
+
+  it("works together with the name and category filters", () => {
+    expect(
+      filterProducts(all, { query: "copenhagen", category: "Sudaderas", platform: "agentes" }),
+    ).toEqual([]);
+    expect(
+      slugs(
+        filterProducts(all, { query: "copenhagen", category: "Sudaderas", platform: "hacoo" }),
+      ),
+    ).toEqual(["sudadera-copenhagen"]);
   });
 });

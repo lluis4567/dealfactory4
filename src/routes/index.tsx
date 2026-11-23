@@ -6,11 +6,12 @@ import { z } from "zod";
 import { DiscountTutorial } from "@/components/DiscountTutorial";
 import { ProductCard } from "@/components/ProductCard";
 import { categoriesQuery, productsQuery } from "@/data/catalog.functions";
-import { filterProducts } from "@/data/catalog-filter";
+import { filterProducts, type CatalogPlatformFilter } from "@/data/catalog-filter";
 
 const catalogSearchSchema = z.object({
   q: fallback(z.string(), "").optional(),
   categoria: fallback(z.string(), "").optional(),
+  plataforma: fallback(z.string(), "").optional(),
 });
 
 export const Route = createFileRoute("/")({
@@ -64,21 +65,34 @@ function Index() {
   const search = Route.useSearch();
   const q = search.q ?? "";
   const categoria = search.categoria ?? "";
+  const plataforma = search.plataforma ?? "";
   const navigate = useNavigate({ from: "/" });
 
   const categories = allCategories;
   const activeCategory = categories.includes(categoria) ? categoria : "";
-  const results = filterProducts(products, { query: q, category: activeCategory });
-  const filtering = q.trim() !== "" || activeCategory !== "";
+  const activePlatform: CatalogPlatformFilter =
+    plataforma === "agentes" || plataforma === "hacoo" ? plataforma : "";
+  const results = filterProducts(products, {
+    query: q,
+    category: activeCategory,
+    platform: activePlatform,
+  });
+  const filtering = q.trim() !== "" || activeCategory !== "" || activePlatform !== "";
 
   // Empty values are dropped so the address stays clean ("/" instead of "/?q=").
-  const setSearch = (next: { q?: string; categoria?: string }) =>
+  const setSearch = (next: { q?: string; categoria?: string; plataforma?: string }) =>
     navigate({
       search: (prev) => {
-        const merged = { q: prev.q ?? "", categoria: prev.categoria ?? "", ...next };
+        const merged = {
+          q: prev.q ?? "",
+          categoria: prev.categoria ?? "",
+          plataforma: prev.plataforma ?? "",
+          ...next,
+        };
         return {
           ...(merged.q ? { q: merged.q } : {}),
           ...(merged.categoria ? { categoria: merged.categoria } : {}),
+          ...(merged.plataforma ? { plataforma: merged.plataforma } : {}),
         };
       },
       replace: true,
@@ -128,21 +142,37 @@ function Index() {
             )}
           </div>
 
-          <label className="flex flex-col gap-1.5 sm:max-w-xs">
-            <span className="eyebrow">Categoría</span>
-            <select
-              value={activeCategory}
-              onChange={(e) => setSearch({ categoria: e.target.value })}
-              className="search-input cursor-pointer px-4"
-            >
-              <option value="">Todos</option>
-              {categories.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-          </label>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className="flex flex-col gap-1.5">
+              <span className="eyebrow">Categoría</span>
+              <select
+                value={activeCategory}
+                onChange={(e) => setSearch({ categoria: e.target.value })}
+                className="search-input cursor-pointer px-4"
+              >
+                <option value="">Todos</option>
+                {categories.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="eyebrow">Plataforma</span>
+              <select
+                aria-label="Plataforma"
+                value={activePlatform}
+                onChange={(e) => setSearch({ plataforma: e.target.value })}
+                className="search-input cursor-pointer px-4"
+              >
+                <option value="">Todos</option>
+                <option value="agentes">Agentes chinos</option>
+                <option value="hacoo">Hacoo</option>
+              </select>
+            </label>
+          </div>
         </div>
 
         <div className="mb-5 flex items-baseline justify-between">
@@ -159,7 +189,7 @@ function Index() {
             <p className="font-display text-lg font-bold">No se encontraron productos</p>
             <button
               type="button"
-              onClick={() => setSearch({ q: "", categoria: "" })}
+              onClick={() => setSearch({ q: "", categoria: "", plataforma: "" })}
               className="mt-3 text-sm font-semibold text-primary"
             >
               Ver todo el catálogo
