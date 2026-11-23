@@ -3,6 +3,7 @@ import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router"
 import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import { Search, X } from "lucide-react";
 import { z } from "zod";
+import { DiscountTutorial } from "@/components/DiscountTutorial";
 import { ProductCard } from "@/components/ProductCard";
 import { categoriesQuery, productsQuery } from "@/data/catalog.functions";
 import { filterProducts } from "@/data/catalog-filter";
@@ -96,6 +97,8 @@ function Index() {
           compra se hace en la plataforma que elijas.
         </p>
       </section>
+
+      <DiscountTutorial />
 
       <section aria-labelledby="productos">
         <div className="mb-6 flex flex-col gap-4">
