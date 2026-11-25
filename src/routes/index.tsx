@@ -112,6 +112,22 @@ function Index() {
         </p>
       </section>
 
+      {!filtering && products.some((p) => p.featured) && (
+        <section aria-labelledby="destacados" className="mb-12">
+          <p className="eyebrow mb-2">Lo más buscado</p>
+          <h2 id="destacados" className="mb-5 text-xl font-bold sm:text-2xl">
+            Destacados
+          </h2>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {products
+              .filter((p) => p.featured)
+              .map((p) => (
+                <ProductCard key={p.slug} product={p} />
+              ))}
+          </div>
+        </section>
+      )}
+
       <DiscountTutorial />
 
       <section aria-labelledby="productos">

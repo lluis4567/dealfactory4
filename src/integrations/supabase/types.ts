@@ -40,6 +40,7 @@ export type Database = {
           category: string
           created_at: string
           description: string
+          featured: boolean
           gtbuy_url: string | null
           hacoo_url: string | null
           hipobuy_url: string | null
@@ -60,6 +61,7 @@ export type Database = {
           category: string
           created_at?: string
           description?: string
+          featured?: boolean
           gtbuy_url?: string | null
           hacoo_url?: string | null
           hipobuy_url?: string | null
@@ -80,6 +82,7 @@ export type Database = {
           category?: string
           created_at?: string
           description?: string
+          featured?: boolean
           gtbuy_url?: string | null
           hacoo_url?: string | null
           hipobuy_url?: string | null

@@ -45,11 +45,12 @@ export type Product = {
   description: string;
   images: ProductImage[]; // first = main photo, rest = gallery
   links: ProductLink[];
+  featured?: boolean;
 };
 
 /** Columns read from the `products` table. */
 export const PRODUCT_COLUMNS =
-  "slug, title, category, summary, description, images, image_alts, hacoo_url, yepexpress_url, hipobuy_url, oopbuy_url, gtbuy_url, usfans_url";
+  "slug, title, category, summary, description, images, image_alts, hacoo_url, yepexpress_url, hipobuy_url, oopbuy_url, gtbuy_url, usfans_url, featured";
 
 export type ProductRow = {
   slug: string;
@@ -59,6 +60,7 @@ export type ProductRow = {
   description: string;
   images: string[];
   image_alts: string[];
+  featured?: boolean | null;
 } & { [P in PlatformId as `${P}_url`]: string | null };
 
 export function rowToProduct(row: ProductRow): Product {
@@ -69,6 +71,7 @@ export function rowToProduct(row: ProductRow): Product {
     category: row.category,
     summary: row.summary,
     description: row.description,
+    featured: row.featured ?? false,
     images: photos.map((src, i) => ({
       src,
       alt: row.image_alts[i]?.trim() || `${row.title}, foto ${i + 1}`,

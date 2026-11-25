@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as GuiaDeCompraRouteImport } from './routes/guia-de-compra'
 import { Route as ProductoSlugRouteImport } from './routes/producto.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuiaDeCompraRoute = GuiaDeCompraRouteImport.update({
+  id: '/guia-de-compra',
+  path: '/guia-de-compra',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductoSlugRoute = ProductoSlugRouteImport.update({
@@ -25,27 +31,31 @@ const ProductoSlugRoute = ProductoSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/guia-de-compra': typeof GuiaDeCompraRoute
   '/producto/$slug': typeof ProductoSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/guia-de-compra': typeof GuiaDeCompraRoute
   '/producto/$slug': typeof ProductoSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/guia-de-compra': typeof GuiaDeCompraRoute
   '/producto/$slug': typeof ProductoSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/producto/$slug'
+  fullPaths: '/' | '/guia-de-compra' | '/producto/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/producto/$slug'
-  id: '__root__' | '/' | '/producto/$slug'
+  to: '/' | '/guia-de-compra' | '/producto/$slug'
+  id: '__root__' | '/' | '/guia-de-compra' | '/producto/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  GuiaDeCompraRoute: typeof GuiaDeCompraRoute
   ProductoSlugRoute: typeof ProductoSlugRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guia-de-compra': {
+      id: '/guia-de-compra'
+      path: '/guia-de-compra'
+      fullPath: '/guia-de-compra'
+      preLoaderRoute: typeof GuiaDeCompraRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/producto/$slug': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  GuiaDeCompraRoute: GuiaDeCompraRoute,
   ProductoSlugRoute: ProductoSlugRoute,
 }
 export const routeTree = rootRouteImport

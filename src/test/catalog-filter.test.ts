@@ -128,3 +128,16 @@ describe("Filtro por plataforma", () => {
     ).toEqual(["sudadera-copenhagen"]);
   });
 });
+
+import { relatedProducts } from "@/data/catalog-filter";
+describe("Productos relacionados", () => {
+  const mk = (slug: string, category: string, platform: "hacoo" | "hipobuy") => ({
+    slug, title: slug, category, summary: "", description: "", images: [],
+    links: [{ platform, url: "https://x" }],
+  });
+  const cur = mk("a", "Sudaderas", "hacoo");
+  const all = [cur, mk("b", "Calzado", "hipobuy"), mk("c", "Calzado", "hacoo"), mk("d", "Sudaderas", "hipobuy"), mk("e", "Accesorios", "hipobuy")];
+  it("excluye el actual, prioriza categoría y devuelve como máximo 3", () => {
+    expect(relatedProducts(all, cur).map((p) => p.slug)).toEqual(["d", "c", "b"]);
+  });
+});

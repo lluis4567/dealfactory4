@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.platform_link_clicked": {
+      "event_schema_version": 1,
+      "description": "A visitor clicked a \"Ver en <Plataforma>\" button on a product page.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "platform": {
+            "enum": [
+              "hacoo",
+              "yepexpress",
+              "hipobuy",
+              "oopbuy",
+              "gtbuy",
+              "usfans"
+            ],
+            "type": "string"
+          },
+          "product_slug": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "product_slug",
+          "platform"
+        ],
+        "type": "object"
+      }
+    }
+  }
+}

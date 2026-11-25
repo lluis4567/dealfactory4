@@ -35,3 +35,4 @@ use the editor.
 - Product photos are CDN asset URLs stored in the row's `images` array (pointers kept under `src/assets/products/`); the first image of a product is its main photo, the rest form its gallery.
 - Outbound platform links open in a new tab with `rel="noopener sponsored nofollow"` and must be stored verbatim (referral params intact).
 - Categories live in the Supabase `categories` table (name + position) and `products.category` is a foreign key to `categories.name`, so admins pick from a fixed list in the table editor; the catalog dropdown lists every category, even empty ones, and name search/category filtering is pure client-side logic in `src/data/catalog-filter.ts` with state in the `q`/`categoria` URL params.
+- Featured products: products.featured column drives the home «Destacados» section; related products come from relatedProducts() in src/data/catalog-filter.ts (pure, tested).

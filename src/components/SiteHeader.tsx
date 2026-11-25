@@ -16,14 +16,16 @@ export function SiteHeader() {
           </span>
           <span className="font-display text-lg font-bold tracking-tight">DealFactory4</span>
         </Link>
-        {!onCatalogHome && (
-          <Link
-            to="/"
-            className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-          >
-            Catálogo
+        <nav className="flex items-center gap-5 text-sm font-medium text-muted-foreground">
+          <Link to="/guia-de-compra" className="transition-colors hover:text-foreground">
+            Guía de compra
           </Link>
-        )}
+          {!onCatalogHome && (
+            <Link to="/" className="transition-colors hover:text-foreground">
+              Catálogo
+            </Link>
+          )}
+        </nav>
       </div>
     </header>
   );

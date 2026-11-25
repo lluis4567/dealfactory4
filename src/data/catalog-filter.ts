@@ -38,3 +38,16 @@ export function categoriesWithProducts(categories: string[], products: Product[]
   const used = new Set(products.map((p) => p.category));
   return categories.filter((c) => used.has(c));
 }
+
+/** Up to `limit` other products: same category first, then same platform type. */
+export function relatedProducts(all: Product[], current: Product, limit = 3): Product[] {
+  const isAgent = (p: Product) => p.links.some((l) => AGENT_PLATFORMS.includes(l.platform));
+  const score = (p: Product) =>
+    (p.category === current.category ? 2 : 0) + (isAgent(p) === isAgent(current) ? 1 : 0);
+  return all
+    .filter((p) => p.slug !== current.slug)
+    .map((p, i) => ({ p, s: score(p), i }))
+    .sort((a, b) => b.s - a.s || a.i - b.i)
+    .slice(0, limit)
+    .map((x) => x.p);
+}

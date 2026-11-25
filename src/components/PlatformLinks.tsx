@@ -74,7 +74,13 @@ export function PlatformLinks({ product }: { product: Product }) {
               href={link.url}
               target="_blank"
               rel="noopener sponsored nofollow"
-              onClick={(event) => openPlatformLink(event, link.url)}
+              onClick={(event) => {
+                window.__lovableEvents?.track?.("project.platform_link_clicked", {
+                  product_slug: product.slug,
+                  platform: link.platform,
+                });
+                openPlatformLink(event, link.url);
+              }}
               className="platform-btn"
             >
               <span>Ver en {PLATFORMS[link.platform].name}</span>

@@ -1,0 +1,2 @@
+ALTER TABLE public.products ADD COLUMN featured boolean NOT NULL DEFAULT false;
+UPDATE public.products SET featured = true WHERE slug IN (SELECT slug FROM public.products WHERE published ORDER BY position LIMIT 3);

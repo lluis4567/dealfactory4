@@ -3,12 +3,15 @@ import { Link, createFileRoute, notFound, useRouter } from "@tanstack/react-rout
 import { ArrowLeft } from "lucide-react";
 import { PlatformLinks } from "@/components/PlatformLinks";
 import { ProductGallery } from "@/components/ProductGallery";
-import { productQuery } from "@/data/catalog.functions";
+import { ProductCard } from "@/components/ProductCard";
+import { productQuery, productsQuery } from "@/data/catalog.functions";
+import { relatedProducts } from "@/data/catalog-filter";
 
 export const Route = createFileRoute("/producto/$slug")({
   loader: async ({ context, params }) => {
     const product = await context.queryClient.ensureQueryData(productQuery(params.slug));
     if (!product) throw notFound();
+    await context.queryClient.ensureQueryData(productsQuery());
     return { product };
   },
   head: ({ loaderData }) => {
@@ -59,7 +62,9 @@ function ProductError() {
 function ProductPage() {
   const { slug } = Route.useParams();
   const { data: product } = useSuspenseQuery(productQuery(slug));
+  const { data: all } = useSuspenseQuery(productsQuery());
   if (!product) return null;
+  const related = relatedProducts(all, product);
 
   return (
     <main className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -82,6 +87,19 @@ function ProductPage() {
           <PlatformLinks product={product} />
         </div>
       </div>
+
+      {related.length > 0 && (
+        <section aria-labelledby="relacionados" className="mt-16">
+          <h2 id="relacionados" className="mb-5 text-xl font-bold sm:text-2xl">
+            También te puede interesar
+          </h2>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((p) => (
+              <ProductCard key={p.slug} product={p} />
+            ))}
+          </div>
+        </section>
+      )}
     </main>
   );
 }
