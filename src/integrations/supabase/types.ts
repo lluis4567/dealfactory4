@@ -21,6 +21,7 @@ export type Database = {
           position: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           name: string
@@ -57,6 +58,7 @@ export type Database = {
           usfans_url: string | null
           yepexpress_url: string | null
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -115,6 +117,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
