@@ -50,6 +50,7 @@ export type Database = {
           images: string[]
           oopbuy_url: string | null
           position: number
+          price_eur: number | null
           published: boolean
           slug: string
           summary: string
@@ -72,6 +73,7 @@ export type Database = {
           images?: string[]
           oopbuy_url?: string | null
           position?: number
+          price_eur?: number | null
           published?: boolean
           slug: string
           summary?: string
@@ -93,6 +95,7 @@ export type Database = {
           images?: string[]
           oopbuy_url?: string | null
           position?: number
+          price_eur?: number | null
           published?: boolean
           slug?: string
           summary?: string
