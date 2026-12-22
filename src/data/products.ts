@@ -37,6 +37,20 @@ export const COMMISSION_NOTICE = "DealFactory4 puede recibir una comisión a tra
 export type ProductImage = { src: string; alt: string };
 export type ProductLink = { platform: PlatformId; url: string };
 
+export const AGENT_REGISTRATION_OFFERS = [
+  { platform: "hipobuy", code: "D22ASII6V", benefit: "25% de descuento", detail: "En todas las líneas de envío." },
+  { platform: "oopbuy", code: "4VU2L6Z4L", benefit: "Hasta $500 en cupones", detail: "+ 15% de descuento en cupones de envío." },
+  { platform: "gtbuy", code: "I99QDVTR9", benefit: "50% de cashback", detail: "En tu primer pedido, hasta $10." },
+  { platform: "usfans", code: "MZHXVR", benefit: "Cupones gratis", detail: "Al registrarte con nuestro código de invitación." },
+] as const;
+
+/** Omit the product on the homepage; product pages show only available agents. */
+export function getAgentRegistrationOffers(product?: Pick<Product, "links">) {
+  return AGENT_REGISTRATION_OFFERS.filter(
+    (offer) => !product || product.links.some((link) => link.platform === offer.platform),
+  );
+}
+
 export type Product = {
   slug: string;
   title: string;

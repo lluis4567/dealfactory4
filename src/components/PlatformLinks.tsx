@@ -1,5 +1,6 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import { ArrowUpRight, Check, Copy, Ticket } from "lucide-react";
+import { AgentRegistration } from "@/components/AgentRegistration";
 import {
   COMMISSION_NOTICE,
   PLATFORMS,
@@ -118,6 +119,7 @@ export function PlatformLinks({ product }: { product: Product }) {
       )}
 
       <p className="text-xs text-muted-foreground">{COMMISSION_NOTICE}</p>
+      <AgentRegistration product={product} />
     </section>
   );
 }

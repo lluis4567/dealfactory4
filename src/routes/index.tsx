@@ -4,6 +4,7 @@ import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import { Search, X } from "lucide-react";
 import { z } from "zod";
 import { DiscountTutorial } from "@/components/DiscountTutorial";
+import { AgentRegistration } from "@/components/AgentRegistration";
 import { ProductCard } from "@/components/ProductCard";
 import { categoriesQuery, productsQuery } from "@/data/catalog.functions";
 import { filterProducts, type CatalogPlatformFilter } from "@/data/catalog-filter";
@@ -129,6 +130,8 @@ function Index() {
       )}
 
       <DiscountTutorial />
+
+      <AgentRegistration />
 
       <section aria-labelledby="productos">
         <div className="mb-6 flex flex-col gap-4">
