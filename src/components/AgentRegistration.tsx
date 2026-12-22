@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from "react";
-import { Check, Copy, Gift } from "lucide-react";
+import { Check, Copy, UserPlus } from "lucide-react";
 import { getAgentRegistrationOffers, PLATFORMS, type Product } from "@/data/products";
 
 export function AgentRegistration({ product }: { product?: Product }) {
@@ -51,10 +51,10 @@ export function AgentRegistration({ product }: { product?: Product }) {
     <section aria-labelledby={headingId} className={product ? "mt-2" : "my-12"}>
       <div className="mb-5 flex items-start gap-3">
         <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent text-accent-foreground">
-          <Gift className="size-5" aria-hidden />
+          <UserPlus className="size-5" aria-hidden />
         </span>
         <div className="min-w-0">
-          <p className="eyebrow mb-1">Ventajas de bienvenida</p>
+          <p className="eyebrow mb-1">Registro en agentes</p>
           <h2 id={headingId} className={product ? "text-lg font-bold" : "text-xl font-bold sm:text-2xl"}>
             {product ? "Códigos de registro" : "Regístrate en los agentes chinos"}
           </h2>
@@ -66,8 +66,6 @@ export function AgentRegistration({ product }: { product?: Product }) {
         {offers.map((offer) => (
           <li key={offer.platform} className="flex min-w-0 flex-col rounded-2xl border bg-card p-4 shadow-card">
             <p className="mb-3 text-sm font-bold text-primary">{PLATFORMS[offer.platform].name}</p>
-            <p className="font-display text-xl font-bold leading-tight">{offer.benefit}</p>
-            <p className="mt-2 mb-4 text-sm text-muted-foreground">{offer.detail}</p>
             <div className="mt-auto border-t border-dashed pt-3">
               <p className="mb-2 text-xs text-muted-foreground">Código de invitación</p>
               <button
@@ -87,7 +85,6 @@ export function AgentRegistration({ product }: { product?: Product }) {
       <p aria-live="polite" className="mt-2 text-sm text-muted-foreground">
         {error || (copied ? `Código ${copied} copiado` : "")}
       </p>
-      <p className="mt-3 text-xs text-muted-foreground">Ofertas de registro sujetas a las condiciones y disponibilidad de cada agente. Comprueba los detalles en la plataforma.</p>
     </section>
   );
 }
