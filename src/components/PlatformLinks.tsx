@@ -65,7 +65,8 @@ export function PlatformLinks({ product }: { product: Product }) {
 
   return (
     <section aria-labelledby="donde-comprar" className="flex flex-col gap-3">
-      <h2 id="donde-comprar" className="eyebrow">
+      <h2 id="donde-comprar" className="eyebrow flex items-center gap-2 text-primary">
+        <span className="size-2 rounded-full bg-primary" aria-hidden />
         Disponible en
       </h2>
       <ul className="flex flex-col gap-2.5">
@@ -85,7 +86,9 @@ export function PlatformLinks({ product }: { product: Product }) {
               className="platform-btn"
             >
               <span>Ver en {PLATFORMS[link.platform].name}</span>
-              <ArrowUpRight className="size-5 shrink-0" aria-hidden />
+              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
+                <ArrowUpRight className="size-5" aria-hidden />
+              </span>
             </a>
           </li>
         ))}
