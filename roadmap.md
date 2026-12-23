@@ -1,4 +1,5 @@
 # Tareas
+- [x] Ocultar los nombres de marca en cada fotograma del vídeo del canal y en su portada, sustituirlo y comprobar la reproducción.
 - [x] Añadir «Quiénes somos», guía «Hacoo» y página del canal con el vídeo y enlace de Telegram.
 - [x] Comprobar nuevas páginas, reproducción del vídeo y navegación en ordenador y móvil.
 - [x] Emparejar las fotos actuales con las 344 fotos de media-hd y revisar coincidencias dudosas.

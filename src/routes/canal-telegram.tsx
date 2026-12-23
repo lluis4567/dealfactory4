@@ -1,7 +1,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, Send } from "lucide-react";
-import channelVideo from "@/assets/telegram/canal-dealfactory4.mp4.asset.json";
-import channelPoster from "@/assets/telegram/canal-dealfactory4.jpg.asset.json";
+import channelVideo from "@/assets/telegram/canal-nombres-ocultos.mp4.asset.json";
+import channelPoster from "@/assets/telegram/canal-nombres-ocultos.jpg.asset.json";
 
 export const Route = createFileRoute("/canal-telegram")({
   head: () => ({ meta: [
