@@ -1,3 +1,3 @@
 # Tareas
-- [x] Renovar portada, tarjetas y fichas con el estilo urbano y atrevido elegido.
-- [x] Comprobar navegación, filtros, códigos y presentación en ordenador y móvil.
+- [x] Subir el vídeo tutorial al principio de la portada y quitar la sección Destacados.
+- [x] Comprobar el orden y el catálogo en ordenador y móvil.

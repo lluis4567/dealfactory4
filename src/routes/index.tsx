@@ -127,6 +127,8 @@ function Index() {
         <span aria-hidden className="absolute -right-5 bottom-0 hidden select-none font-display text-[18rem] font-extrabold leading-none tracking-tighter text-ink-foreground/5 lg:block">04</span>
       </section>
 
+      <DiscountTutorial />
+
       <div className="mb-10 grid grid-cols-1 divide-y border-y sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         {[
           ["01", "Encuentra tu estilo", "Explora y filtra el catálogo."],
@@ -139,24 +141,6 @@ function Index() {
           </div>
         ))}
       </div>
-
-      {!filtering && products.some((p) => p.featured) && (
-        <section aria-labelledby="destacados" className="mb-12">
-          <div className="mb-5 flex items-end justify-between gap-4">
-            <div><p className="eyebrow mb-2">La selección D4</p>
-              <h2 id="destacados" className="text-3xl font-extrabold uppercase sm:text-4xl">Destacados<span className="text-primary">.</span></h2>
-            </div>
-            <span className="hidden text-xs text-muted-foreground sm:block">Una selección para empezar</span>
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {products
-              .filter((p) => p.featured)
-              .map((p, index) => (
-                <ProductCard key={p.slug} product={p} priority={index === 0} />
-              ))}
-          </div>
-        </section>
-      )}
 
       <section aria-labelledby="productos" className="scroll-mt-24">
         <div className="mb-6 border-b pb-5">
@@ -259,7 +243,6 @@ function Index() {
       </section>
 
       <div className="mt-14 border-t pt-2"><AgentRegistration /></div>
-      <DiscountTutorial />
     </main>
   );
 }
