@@ -10,7 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CanalTelegramRouteImport } from './routes/canal-telegram'
 import { Route as GuiaDeCompraRouteImport } from './routes/guia-de-compra'
+import { Route as HacooRouteImport } from './routes/hacoo'
+import { Route as QuienesSomosRouteImport } from './routes/quienes-somos'
 import { Route as ProductoSlugRouteImport } from './routes/producto.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -18,9 +21,24 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CanalTelegramRoute = CanalTelegramRouteImport.update({
+  id: '/canal-telegram',
+  path: '/canal-telegram',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GuiaDeCompraRoute = GuiaDeCompraRouteImport.update({
   id: '/guia-de-compra',
   path: '/guia-de-compra',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HacooRoute = HacooRouteImport.update({
+  id: '/hacoo',
+  path: '/hacoo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuienesSomosRoute = QuienesSomosRouteImport.update({
+  id: '/quienes-somos',
+  path: '/quienes-somos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductoSlugRoute = ProductoSlugRouteImport.update({
@@ -31,31 +49,62 @@ const ProductoSlugRoute = ProductoSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/canal-telegram': typeof CanalTelegramRoute
   '/guia-de-compra': typeof GuiaDeCompraRoute
+  '/hacoo': typeof HacooRoute
+  '/quienes-somos': typeof QuienesSomosRoute
   '/producto/$slug': typeof ProductoSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/canal-telegram': typeof CanalTelegramRoute
   '/guia-de-compra': typeof GuiaDeCompraRoute
+  '/hacoo': typeof HacooRoute
+  '/quienes-somos': typeof QuienesSomosRoute
   '/producto/$slug': typeof ProductoSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/canal-telegram': typeof CanalTelegramRoute
   '/guia-de-compra': typeof GuiaDeCompraRoute
+  '/hacoo': typeof HacooRoute
+  '/quienes-somos': typeof QuienesSomosRoute
   '/producto/$slug': typeof ProductoSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/guia-de-compra' | '/producto/$slug'
+  fullPaths:
+    | '/'
+    | '/canal-telegram'
+    | '/guia-de-compra'
+    | '/hacoo'
+    | '/quienes-somos'
+    | '/producto/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/guia-de-compra' | '/producto/$slug'
-  id: '__root__' | '/' | '/guia-de-compra' | '/producto/$slug'
+  to:
+    | '/'
+    | '/canal-telegram'
+    | '/guia-de-compra'
+    | '/hacoo'
+    | '/quienes-somos'
+    | '/producto/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/canal-telegram'
+    | '/guia-de-compra'
+    | '/hacoo'
+    | '/quienes-somos'
+    | '/producto/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CanalTelegramRoute: typeof CanalTelegramRoute
   GuiaDeCompraRoute: typeof GuiaDeCompraRoute
+  HacooRoute: typeof HacooRoute
+  QuienesSomosRoute: typeof QuienesSomosRoute
   ProductoSlugRoute: typeof ProductoSlugRoute
 }
 
@@ -68,11 +117,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/canal-telegram': {
+      id: '/canal-telegram'
+      path: '/canal-telegram'
+      fullPath: '/canal-telegram'
+      preLoaderRoute: typeof CanalTelegramRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/guia-de-compra': {
       id: '/guia-de-compra'
       path: '/guia-de-compra'
       fullPath: '/guia-de-compra'
       preLoaderRoute: typeof GuiaDeCompraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hacoo': {
+      id: '/hacoo'
+      path: '/hacoo'
+      fullPath: '/hacoo'
+      preLoaderRoute: typeof HacooRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quienes-somos': {
+      id: '/quienes-somos'
+      path: '/quienes-somos'
+      fullPath: '/quienes-somos'
+      preLoaderRoute: typeof QuienesSomosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/producto/$slug': {
@@ -87,7 +157,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CanalTelegramRoute: CanalTelegramRoute,
   GuiaDeCompraRoute: GuiaDeCompraRoute,
+  HacooRoute: HacooRoute,
+  QuienesSomosRoute: QuienesSomosRoute,
   ProductoSlugRoute: ProductoSlugRoute,
 }
 export const routeTree = rootRouteImport
