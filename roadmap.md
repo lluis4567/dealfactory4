@@ -1,4 +1,5 @@
 # Tareas
-- [ ] Emparejar las fotos actuales con las 344 fotos de media-hd y revisar coincidencias dudosas.
-- [ ] Sustituir únicamente las coincidencias verificadas, conservando el orden de las galerías y los demás datos.
-- [ ] Comprobar las fotos actualizadas en el catálogo y las fichas; indicar las que no tienen versión HD equivalente.
+- [x] Emparejar las fotos actuales con las 344 fotos de media-hd y revisar coincidencias dudosas.
+- [x] Sustituir las coincidencias verificadas: 145 productos actualizados más la gorra inicial; montajes separados y fotos repetidas eliminadas.
+- [x] Comprobar tarjetas, fichas y galerías en ordenador y móvil, y verificar que todos los archivos HD existen.
+- [ ] Los cinco productos iniciales conservan sus fotos: necesitan originales HD equivalentes que no están identificados en media-hd (zapatillas varios modelos, Copenhagen, chaqueta, reloj y BECAY).
