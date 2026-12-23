@@ -8,7 +8,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
     <Link
       to="/producto/$slug"
       params={{ slug: product.slug }}
-      className="group flex flex-col overflow-hidden rounded-xl border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lift focus-visible:outline-3 focus-visible:outline-ring"
+      className="group flex flex-col overflow-hidden rounded-xl border border-t-4 border-t-primary bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:border-t-primary hover:shadow-lift focus-visible:outline-3 focus-visible:outline-ring"
     >
       <div className="relative aspect-[1/1] overflow-hidden bg-photo">
         {main && (
@@ -29,7 +29,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
         )}
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4 sm:p-5">
-        <span className="eyebrow">{product.category}</span>
+        <span className="eyebrow text-primary">{product.category}</span>
         <h3 className="text-lg font-extrabold leading-snug">{product.title}</h3>
         <p className="line-clamp-2 text-sm text-muted-foreground">{product.summary}</p>
         <div className="mt-auto flex items-center justify-between pt-3">
@@ -38,7 +38,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
             {product.links.length === 1 ? "plataforma" : "plataformas"} ·{" "}
             {product.links.map((l) => PLATFORMS[l.platform].name).join(", ")}
           </span>
-          <ArrowUpRight aria-hidden className="size-9 shrink-0 rounded-full bg-secondary p-2 text-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground" />
+          <ArrowUpRight aria-hidden className="size-9 shrink-0 rounded-full bg-primary p-2 text-primary-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </div>
       </div>
     </Link>
