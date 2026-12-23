@@ -9,15 +9,24 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-30 border-b bg-background/85 backdrop-blur">
-      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6">
+      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:px-6 lg:h-20 lg:flex-row lg:items-center lg:justify-between lg:py-0">
         <Link to="/" className="flex items-center gap-2" aria-label="DealFactory4, inicio">
           <span className="grid size-8 place-items-center rounded-lg bg-primary font-display text-sm font-bold text-primary-foreground">
             D4
           </span>
           <span className="font-display text-lg font-bold tracking-tight">DealFactory4</span>
         </Link>
-        <nav className="flex items-center gap-4 text-xs sm:gap-5 sm:text-sm font-medium text-muted-foreground">
-          <Link to="/guia-de-compra" className="rounded-lg border border-border px-3 py-2.5 transition-colors hover:border-primary hover:text-primary">
+        <nav aria-label="Navegación principal" className="flex flex-wrap items-center gap-x-4 gap-y-3 text-xs font-medium text-muted-foreground sm:gap-x-5 sm:text-sm">
+          <Link to="/quienes-somos" activeProps={{ className: "text-primary" }} className="transition-colors hover:text-primary">
+            Quiénes somos
+          </Link>
+          <Link to="/hacoo" activeProps={{ className: "text-primary" }} className="transition-colors hover:text-primary">
+            Hacoo
+          </Link>
+          <Link to="/canal-telegram" activeProps={{ className: "text-primary" }} className="font-bold transition-colors hover:text-primary">
+            Canal de Telegram
+          </Link>
+          <Link to="/guia-de-compra" activeProps={{ className: "text-primary" }} className="transition-colors hover:text-primary">
             Guía de compra
           </Link>
           {!onCatalogHome && (

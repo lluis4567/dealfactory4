@@ -1,4 +1,6 @@
 # Tareas
+- [x] Añadir «Quiénes somos», guía «Hacoo» y página del canal con el vídeo y enlace de Telegram.
+- [x] Comprobar nuevas páginas, reproducción del vídeo y navegación en ordenador y móvil.
 - [x] Emparejar las fotos actuales con las 344 fotos de media-hd y revisar coincidencias dudosas.
 - [x] Sustituir las coincidencias verificadas: 145 productos actualizados más la gorra inicial; montajes separados y fotos repetidas eliminadas.
 - [x] Comprobar tarjetas, fichas y galerías en ordenador y móvil, y verificar que todos los archivos HD existen.
