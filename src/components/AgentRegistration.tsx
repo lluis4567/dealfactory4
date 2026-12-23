@@ -48,14 +48,14 @@ export function AgentRegistration({ product }: { product?: Product }) {
   if (offers.length === 0) return null;
 
   return (
-    <section aria-labelledby={headingId} className={product ? "mt-2" : "my-12"}>
+    <section aria-labelledby={headingId} className={product ? "mt-4 border-t pt-5" : "my-10"}>
       <div className="mb-5 flex items-start gap-3">
         <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent text-accent-foreground">
           <UserPlus className="size-5" aria-hidden />
         </span>
         <div className="min-w-0">
           <p className="eyebrow mb-1">Registro en agentes</p>
-          <h2 id={headingId} className={product ? "text-lg font-bold" : "text-xl font-bold sm:text-2xl"}>
+          <h2 id={headingId} className={product ? "text-lg font-bold" : "text-2xl font-extrabold sm:text-3xl"}>
             {product ? "Códigos de registro" : "Regístrate en los agentes chinos"}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">Copia el código y úsalo al crear tu cuenta en el agente.</p>
@@ -64,8 +64,8 @@ export function AgentRegistration({ product }: { product?: Product }) {
 
       <ul className={product ? "grid gap-3" : "grid gap-4 sm:grid-cols-2 lg:grid-cols-4"}>
         {offers.map((offer) => (
-          <li key={offer.platform} className="flex min-w-0 flex-col rounded-2xl border bg-card p-4 shadow-card">
-            <p className="mb-3 text-sm font-bold text-primary">{PLATFORMS[offer.platform].name}</p>
+          <li key={offer.platform} className="flex min-w-0 flex-col rounded-xl border bg-card p-4 transition-colors hover:border-primary/50">
+            <p className="mb-3 text-base font-extrabold text-foreground">{PLATFORMS[offer.platform].name}</p>
             <div className="mt-auto border-t border-dashed pt-3">
               <p className="mb-2 text-xs text-muted-foreground">Código de invitación</p>
               <button

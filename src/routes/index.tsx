@@ -1,7 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router";
+import { Link, createFileRoute, useNavigate, useRouter } from "@tanstack/react-router";
 import { zodValidator, fallback } from "@tanstack/zod-adapter";
-import { Search, X } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Search, X } from "lucide-react";
 import { z } from "zod";
 import { DiscountTutorial } from "@/components/DiscountTutorial";
 import { AgentRegistration } from "@/components/AgentRegistration";
@@ -102,39 +102,68 @@ function Index() {
 
   return (
     <main className="mx-auto max-w-6xl px-4 sm:px-6">
-      <section className="py-10 sm:py-16">
-        <p className="eyebrow mb-3">Catálogo</p>
-        <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.05] sm:text-6xl">
-          Encuentra el producto. <span className="text-primary">Elige dónde comprarlo.</span>
-        </h1>
-        <p className="mt-4 max-w-xl text-base text-muted-foreground sm:text-lg">
-          Cada ficha reúne las fotos y los enlaces a las plataformas donde está disponible. La
-          compra se hace en la plataforma que elijas.
-        </p>
+      <section className="catalog-intro relative my-6 overflow-hidden rounded-2xl bg-ink px-6 py-10 text-ink-foreground sm:my-8 sm:px-10 sm:py-14">
+        <div className="relative z-10 max-w-3xl">
+          <p className="mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-ink-foreground/75">
+            <span className="size-2 rounded-full bg-primary" /> Tu próxima selección
+          </p>
+          <h1 className="text-5xl font-extrabold uppercase leading-[0.94] tracking-[-0.055em] sm:text-7xl lg:text-8xl">
+            Encuentra el producto.<br />
+            <span className="text-primary">Elige dónde<br className="hidden sm:block" /> comprarlo.</span>
+          </h1>
+          <p className="mt-6 max-w-lg text-sm leading-relaxed text-ink-foreground/70 sm:text-base">
+            Moda, calzado y accesorios. Todas las fotos y los enlaces en una ficha;
+            tú eliges la plataforma donde comprar.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-4">
+            <Link to="/" hash="productos" className="inline-flex min-h-12 items-center gap-8 rounded-lg bg-primary px-5 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/85">
+              Explorar catálogo <ArrowDown className="size-4" aria-hidden />
+            </Link>
+            <Link to="/guia-de-compra" className="inline-flex min-h-12 items-center gap-2 text-sm font-semibold text-ink-foreground hover:text-primary">
+              Cómo comprar <ArrowUpRight className="size-4" aria-hidden />
+            </Link>
+          </div>
+        </div>
+        <span aria-hidden className="absolute -right-5 bottom-0 hidden select-none font-display text-[18rem] font-extrabold leading-none tracking-tighter text-ink-foreground/5 lg:block">04</span>
       </section>
+
+      <div className="mb-10 grid grid-cols-1 divide-y border-y sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        {[
+          ["01", "Encuentra tu estilo", "Explora y filtra el catálogo."],
+          ["02", "Mira todos los detalles", "Fotos y plataformas en cada ficha."],
+          ["03", "Compra donde prefieras", "Directamente en la plataforma."],
+        ].map(([number, title, detail]) => (
+          <div key={number} className="flex items-center gap-4 px-4 py-5 sm:px-6">
+            <span className="font-display text-2xl font-extrabold text-primary">{number}</span>
+            <div><p className="text-sm font-bold">{title}</p><p className="mt-1 text-xs text-muted-foreground">{detail}</p></div>
+          </div>
+        ))}
+      </div>
 
       {!filtering && products.some((p) => p.featured) && (
         <section aria-labelledby="destacados" className="mb-12">
-          <p className="eyebrow mb-2">Lo más buscado</p>
-          <h2 id="destacados" className="mb-5 text-xl font-bold sm:text-2xl">
-            Destacados
-          </h2>
+          <div className="mb-5 flex items-end justify-between gap-4">
+            <div><p className="eyebrow mb-2">La selección D4</p>
+              <h2 id="destacados" className="text-3xl font-extrabold uppercase sm:text-4xl">Destacados<span className="text-primary">.</span></h2>
+            </div>
+            <span className="hidden text-xs text-muted-foreground sm:block">Una selección para empezar</span>
+          </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {products
               .filter((p) => p.featured)
-              .map((p) => (
-                <ProductCard key={p.slug} product={p} />
+              .map((p, index) => (
+                <ProductCard key={p.slug} product={p} priority={index === 0} />
               ))}
           </div>
         </section>
       )}
 
-      <DiscountTutorial />
-
-      <AgentRegistration />
-
-      <section aria-labelledby="productos">
-        <div className="mb-6 flex flex-col gap-4">
+      <section aria-labelledby="productos" className="scroll-mt-24">
+        <div className="mb-6 border-b pb-5">
+          <p className="eyebrow mb-2">Encuentra lo que buscas</p>
+          <h2 id="productos" className="text-3xl font-extrabold uppercase sm:text-4xl">{activeCategory || "Productos"}<span className="text-primary">.</span></h2>
+        </div>
+        <div className="mb-6 grid items-end gap-4 rounded-xl border bg-secondary/60 p-4 lg:grid-cols-[1.4fr_2fr]">
           <div className="relative">
             <Search
               aria-hidden
@@ -195,9 +224,7 @@ function Index() {
         </div>
 
         <div className="mb-5 flex items-baseline justify-between">
-          <h2 id="productos" className="text-xl font-bold sm:text-2xl">
-            {activeCategory || "Productos"}
-          </h2>
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{filtering ? "Resultados de tu búsqueda" : "Todo el catálogo"}</p>
           <span className="text-sm text-muted-foreground" aria-live="polite">
             {results.length} {results.length === 1 ? "producto" : "productos"}
           </span>
@@ -230,6 +257,9 @@ function Index() {
           </div>
         )}
       </section>
+
+      <div className="mt-14 border-t pt-2"><AgentRegistration /></div>
+      <DiscountTutorial />
     </main>
   );
 }

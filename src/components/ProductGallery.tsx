@@ -9,8 +9,8 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="aspect-[4/3] overflow-hidden rounded-2xl border bg-photo shadow-card">
-        <img src={current.src} alt={current.alt} className="size-full object-contain" />
+      <div className="aspect-square overflow-hidden rounded-2xl border bg-photo shadow-card">
+        <img src={current.src} alt={current.alt} fetchPriority="high" width={800} height={800} className="size-full object-contain" />
       </div>
       {images.length > 1 && (
         <div>

@@ -1,3 +1,3 @@
 # Tareas
-- [x] Integrar los cuatro códigos de registro con el estilo de la web en portada y fichas actuales y futuras.
-- [x] Comprobar copia de códigos, selección por agente y presentación en ordenador y móvil.
+- [x] Renovar portada, tarjetas y fichas con el estilo urbano y atrevido elegido.
+- [x] Comprobar navegación, filtros, códigos y presentación en ordenador y móvil.

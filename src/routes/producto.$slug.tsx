@@ -75,13 +75,13 @@ function ProductPage() {
         <ArrowLeft className="size-4" /> Catálogo
       </Link>
 
-      <div className="mt-5 grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-12">
+      <div className="mt-8 grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-12">
         <ProductGallery images={product.images} />
 
-        <div className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
+        <div className="flex min-w-0 flex-col gap-6 rounded-2xl border bg-card p-5 sm:p-7 lg:sticky lg:top-24 lg:self-start">
           <div>
             <p className="eyebrow mb-2">{product.category}</p>
-            <h1 className="text-3xl font-extrabold leading-tight sm:text-4xl">{product.title}</h1>
+            <h1 className="text-3xl font-extrabold leading-[1.05] tracking-tight sm:text-4xl">{product.title}</h1>
             <p className="mt-3 text-muted-foreground">{product.description}</p>
           </div>
           <PlatformLinks product={product} />
@@ -90,7 +90,7 @@ function ProductPage() {
 
       {related.length > 0 && (
         <section aria-labelledby="relacionados" className="mt-16">
-          <h2 id="relacionados" className="mb-5 text-xl font-bold sm:text-2xl">
+          <h2 id="relacionados" className="mb-6 text-2xl font-extrabold sm:text-3xl">
             También te puede interesar
           </h2>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
