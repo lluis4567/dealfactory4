@@ -3,6 +3,10 @@ import { Link, createFileRoute, useRouter } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { productsQuery } from "@/data/catalog.functions";
 import { filterProducts } from "@/data/catalog-filter";
+import hacooCover from "@/assets/catalog/hacoo.webp.asset.json";
+import yepexpressCover from "@/assets/catalog/yepexpress.webp.asset.json";
+import agentsCover from "@/assets/catalog/agentes.webp.asset.json";
+import { TelegramCommunity } from "@/components/TelegramCommunity";
 
 export const Route = createFileRoute("/productos")({
   head: () => ({
@@ -48,6 +52,7 @@ function ProductsPage() {
   const covers = [
     {
       platform: "hacoo" as const,
+      image: hacooCover.url,
       number: "01",
       title: "Productos Hacoo",
       detail: "Un único enlace por producto para comprarlo directamente en Hacoo, con el código DF14.",
@@ -55,6 +60,7 @@ function ProductsPage() {
     },
     {
       platform: "yepexpress" as const,
+      image: yepexpressCover.url,
       number: "02",
       title: "Productos Yepexpress",
       detail: "Fotos y enlace directo a Yepexpress. Consulta el código DF14 y sus condiciones en cada ficha.",
@@ -62,6 +68,7 @@ function ProductsPage() {
     },
     {
       platform: "agentes" as const,
+      image: agentsCover.url,
       number: "03",
       title: "Productos de agentes chinos",
       detail: "Cada producto con sus enlaces de Hipobuy, Oopbuy, GTBuy y USFans: tú eliges el agente.",
@@ -80,22 +87,24 @@ function ProductsPage() {
       </p>
 
       <div className="mt-8 grid gap-5 md:grid-cols-3">
-        {covers.map((cover) => (
+        {covers.map((cover, index) => (
           <Link
             key={cover.platform}
             to="/"
             search={{ plataforma: cover.platform }}
             hash="productos"
-            className="group relative flex min-h-80 flex-col justify-end overflow-hidden rounded-2xl border-t-4 border-t-primary catalog-intro bg-ink p-6 text-ink-foreground transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-3 focus-visible:outline-ring sm:min-h-96 sm:p-8"
+            className="group relative isolate flex min-h-[440px] flex-col justify-end overflow-hidden rounded-2xl bg-ink p-6 text-ink-foreground transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-3 focus-visible:outline-ring sm:min-h-[500px]"
           >
-            <span aria-hidden className="absolute right-5 top-3 font-display text-8xl font-extrabold leading-none text-ink-foreground/15">
+            <img src={cover.image} alt="" width={828} height={1104} loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} className="absolute inset-0 -z-20 size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+            <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/45 to-transparent" />
+            <span aria-hidden className="absolute right-5 top-4 font-display text-4xl font-extrabold leading-none text-ink-foreground/60">
               {cover.number}
             </span>
             <div className="relative">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-ink-foreground/80">
                 {cover.total} {cover.total === 1 ? "producto" : "productos"}
               </p>
-              <h2 className="mt-2 text-3xl font-extrabold uppercase leading-none sm:text-4xl">{cover.title}</h2>
+              <h2 className="mt-2 text-3xl font-extrabold uppercase leading-none">{cover.title}</h2>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-foreground/75">{cover.detail}</p>
               <span className="mt-5 inline-flex min-h-11 items-center gap-3 rounded-lg bg-primary px-4 text-sm font-bold text-primary-foreground">
                 Ver productos <ArrowUpRight className="size-4" aria-hidden />
@@ -104,7 +113,8 @@ function ProductsPage() {
           </Link>
         ))}
       </div>
-
+      <p className="mt-3 text-xs text-muted-foreground">Imágenes de ambiente. Las fotos de cada artículo están en su ficha.</p>
+      <TelegramCommunity />
     </main>
   );
 }

@@ -79,15 +79,19 @@ function ProductPage() {
       <div className="mt-8 grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-12">
         <ProductGallery images={product.images} />
 
-        <div className="flex min-w-0 flex-col gap-6 rounded-2xl border border-t-4 border-t-primary bg-card p-5 sm:p-7 lg:sticky lg:top-24 lg:self-start">
+        <div className="flex min-w-0 flex-col gap-7 rounded-2xl border bg-card p-5 sm:p-7 lg:sticky lg:top-28 lg:self-start">
           <div>
-            <p className="eyebrow mb-3 inline-flex rounded-full border border-primary/20 bg-primary/10 px-3 py-1.5 text-primary">{product.category}</p>
+            <p className="mb-3 inline-flex rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-muted-foreground">{product.category}</p>
             <h1 className="text-3xl font-extrabold leading-[1.05] tracking-tight sm:text-4xl">{product.title}</h1>
-            <p className="mt-3 text-muted-foreground">{product.description}</p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{product.summary}</p>
           </div>
           <PlatformLinks product={product} />
+          <section aria-label="Detalles del producto" className="border-t pt-5">
+            <h2 className="mb-3 text-lg font-bold">Los detalles</h2>
+            <p className="text-sm leading-relaxed text-muted-foreground">{product.description}</p>
+          </section>
           <div className="rounded-xl bg-secondary/60 p-4">
-            <p className="eyebrow mb-2 text-primary">Antes de comprar</p>
+            <h2 className="mb-3 text-lg font-bold">Antes de comprar</h2>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>Comprueba las medidas o la guía de tallas de la plataforma.</li>
               <li>Elige el modelo y el color exactos antes de pagar.</li>
@@ -103,7 +107,7 @@ function ProductPage() {
           <h2 id="relacionados" className="mb-6 border-l-4 border-primary pl-4 text-2xl font-extrabold sm:text-3xl">
             También te puede interesar
           </h2>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
             {related.map((p) => (
               <ProductCard key={p.slug} product={p} />
             ))}

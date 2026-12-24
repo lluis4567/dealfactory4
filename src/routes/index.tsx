@@ -6,6 +6,7 @@ import { z } from "zod";
 import { DiscountTutorial } from "@/components/DiscountTutorial";
 import { AgentRegistration } from "@/components/AgentRegistration";
 import { ProductCard } from "@/components/ProductCard";
+import { TelegramCommunity } from "@/components/TelegramCommunity";
 import { categoriesQuery, productsQuery } from "@/data/catalog.functions";
 import { filterProducts, sortProducts, type CatalogPlatformFilter, type CatalogSort } from "@/data/catalog-filter";
 
@@ -114,20 +115,19 @@ function Index() {
 
   return (
     <main className="mx-auto max-w-6xl px-4 sm:px-6">
-      <section className="catalog-intro relative my-6 overflow-hidden rounded-2xl bg-ink px-6 py-10 text-ink-foreground sm:my-8 sm:px-10 sm:py-14">
+      <section className="catalog-intro relative my-4 overflow-hidden rounded-2xl bg-ink px-5 py-7 text-ink-foreground sm:my-6 sm:px-8 sm:py-9">
         <div className="relative z-10 max-w-3xl">
-          <p className="mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-ink-foreground/75">
+          <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-ink-foreground/75">
             <span className="size-2 rounded-full bg-primary" /> Tu próxima selección
           </p>
-          <h1 className="text-5xl font-extrabold uppercase leading-[0.94] tracking-[-0.055em] sm:text-7xl lg:text-8xl">
-            Encuentra el producto.<br />
-            <span className="text-primary">Elige dónde<br className="hidden sm:block" /> comprarlo.</span>
+          <h1 className="text-4xl font-extrabold uppercase leading-[0.98] tracking-[-0.045em] sm:text-6xl">
+            Tu estilo.<br />
+            <span className="text-primary">Tú eliges dónde.</span>
           </h1>
-          <p className="mt-6 max-w-lg text-sm leading-relaxed text-ink-foreground/70 sm:text-base">
-            Moda, calzado y accesorios. Todas las fotos y los enlaces en una ficha;
-            tú eliges la plataforma donde comprar.
+          <p className="mt-4 max-w-lg text-sm leading-relaxed text-ink-foreground/70">
+            Moda, calzado y accesorios. Descubre tu próxima selección y elige dónde comprarla.
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-4">
+          <div className="mt-5 flex flex-wrap items-center gap-4">
             <Link to="/" hash="productos" className="inline-flex min-h-12 items-center gap-8 rounded-lg bg-primary px-5 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/85">
               Explorar catálogo <ArrowDown className="size-4" aria-hidden />
             </Link>
@@ -136,20 +136,20 @@ function Index() {
             </Link>
           </div>
         </div>
-        <span aria-hidden className="absolute -right-5 bottom-0 hidden select-none font-display text-[18rem] font-extrabold leading-none tracking-tighter text-ink-foreground/5 lg:block">04</span>
+        <span aria-hidden className="absolute right-6 bottom-0 hidden select-none font-display text-[13rem] font-extrabold leading-none tracking-tighter text-ink-foreground/5 lg:block">04</span>
       </section>
 
       <DiscountTutorial />
 
-      <div className="mb-10 grid grid-cols-1 divide-y border-y sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+      <div className="mb-8 grid grid-cols-3 gap-2 border-y py-3 sm:gap-4">
         {[
           ["01", "Encuentra tu estilo", "Explora y filtra el catálogo."],
           ["02", "Mira todos los detalles", "Fotos y plataformas en cada ficha."],
           ["03", "Compra donde prefieras", "Directamente en la plataforma."],
         ].map(([number, title, detail]) => (
-          <div key={number} className="flex items-center gap-4 px-4 py-5 sm:px-6">
-            <span className="font-display text-2xl font-extrabold text-primary">{number}</span>
-            <div><p className="text-sm font-bold">{title}</p><p className="mt-1 text-xs text-muted-foreground">{detail}</p></div>
+          <div key={number} className="flex flex-col gap-1 px-1 py-1 sm:flex-row sm:items-center sm:gap-3 sm:px-3">
+            <span className="font-display text-sm font-bold text-muted-foreground sm:text-xl">{number}</span>
+            <div><p className="text-[11px] font-bold sm:text-sm">{title}</p><p className="mt-1 hidden text-xs text-muted-foreground sm:block">{detail}</p></div>
           </div>
         ))}
       </div>
@@ -267,7 +267,7 @@ function Index() {
             </button>
           </div>
         ) : (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
             {visible.map((p) => (
               <ProductCard key={p.slug} product={p} />
             ))}
@@ -303,6 +303,7 @@ function Index() {
         )}
       </section>
 
+      <TelegramCommunity />
       <div className="mt-14 border-t pt-2"><AgentRegistration /></div>
     </main>
   );

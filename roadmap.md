@@ -13,3 +13,9 @@
 - [x] Añadir compartir fichas en WhatsApp y Telegram.
 - [x] Ordenar el catálogo por novedades o nombre y añadir categorías rápidas.
 - [x] Comprobar filtros combinados, orden, portadas y compartir en ordenador y móvil.
+
+- [x] Renovar tarjetas: fotos protagonistas, títulos compactos y dos columnas en móvil.
+- [x] Aligerar cabecera móvil y acortar el inicio manteniendo el tutorial arriba.
+- [x] Crear tres portadas editoriales sin marcas para los catálogos.
+- [x] Ordenar visualmente las fichas y añadir un bloque del canal de Telegram.
+- [x] Comprobar nueva estética, navegación, vídeos y filtros en móvil y ordenador.

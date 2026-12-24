@@ -5,18 +5,18 @@ export function DiscountTutorial() {
   return (
     <section
       aria-labelledby="tutorial-descuento"
-      className="mb-10 grid gap-6 overflow-hidden rounded-3xl bg-ink p-6 text-ink-foreground shadow-card sm:mb-12 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-10 sm:p-8"
+      className="mb-7 grid grid-cols-[minmax(0,1fr)_104px] items-center gap-3 overflow-hidden rounded-2xl border bg-card p-4 sm:grid-cols-[1fr_130px] sm:gap-8 sm:px-7 sm:py-5"
     >
       <div className="max-w-xl">
-        <p className="eyebrow mb-3 text-ink-foreground/60">Tutorial · 17 segundos</p>
-        <h2 id="tutorial-descuento" className="text-3xl font-extrabold leading-tight sm:text-4xl">
+        <p className="eyebrow mb-2 text-primary">Tutorial · 17 segundos</p>
+        <h2 id="tutorial-descuento" className="text-lg font-bold leading-tight sm:text-2xl">
           Cómo conseguir tu descuento
         </h2>
-        <p className="mt-3 text-sm leading-relaxed text-ink-foreground/75 sm:text-base">
-          Aprende a aplicar el código <strong className="font-bold text-ink-foreground">DF14</strong> en
+        <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+          Aprende a aplicar el código <strong className="font-bold text-foreground">DF14</strong> en
           Hacoo y ahorra en tu primer pedido.
         </p>
-        <p className="mt-4 text-xs leading-relaxed text-ink-foreground/60">
+        <p className="mt-2 text-[10px] leading-relaxed text-muted-foreground sm:text-xs">
           Válido para la primera compra desde el móvil con una cuenta nueva.
         </p>
       </div>
@@ -27,7 +27,7 @@ export function DiscountTutorial() {
         preload="none"
         poster={tutorialPoster.url}
         aria-label="Tutorial para aplicar el código de descuento DF14 en Hacoo"
-        className="mx-auto aspect-[9/16] w-full max-w-[220px] rounded-2xl bg-photo object-cover shadow-lift sm:w-[200px]"
+        className="aspect-[9/16] w-full rounded-xl bg-photo object-contain"
       >
         <source src={tutorialVideo.url} type="video/mp4" />
         Tu navegador no puede reproducir este vídeo.

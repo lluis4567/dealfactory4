@@ -144,8 +144,8 @@
   min-height: 3.5rem;
   padding: 0 1.25rem;
   border-radius: var(--radius-xl);
-  background-color: var(--color-ink);
-  color: var(--color-ink-foreground);
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
   font-weight: 600;
   font-size: 1rem;
   transition:
@@ -153,7 +153,7 @@
     transform 180ms ease,
     box-shadow 180ms ease;
   &:hover {
-    background-color: var(--color-primary);
+    background-color: color-mix(in oklab, var(--color-primary) 86%, var(--color-foreground));
     color: var(--color-primary-foreground);
     box-shadow: var(--shadow-lift);
     transform: translateY(-1px);

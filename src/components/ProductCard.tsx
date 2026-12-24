@@ -1,16 +1,21 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { PLATFORMS, type Product } from "@/data/products";
+import { type Product } from "@/data/products";
 
 export function ProductCard({ product, priority = false }: { product: Product; priority?: boolean }) {
   const main = product.images[0];
+  const platforms = [
+    ...(product.links.some((l) => l.platform === "hacoo") ? ["Hacoo"] : []),
+    ...(product.links.some((l) => l.platform === "yepexpress") ? ["Yepexpress"] : []),
+    ...(product.links.some((l) => ["hipobuy", "oopbuy", "gtbuy", "usfans"].includes(l.platform)) ? ["Agentes chinos"] : []),
+  ];
   return (
     <Link
       to="/producto/$slug"
       params={{ slug: product.slug }}
-      className="group flex flex-col overflow-hidden rounded-xl border border-t-4 border-t-primary bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:border-t-primary hover:shadow-lift focus-visible:outline-3 focus-visible:outline-ring"
+      className="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-card focus-visible:outline-3 focus-visible:outline-ring"
     >
-      <div className="relative aspect-[1/1] overflow-hidden bg-photo">
+      <div className="relative aspect-[4/5] overflow-hidden bg-photo">
         {main && (
           <img
             src={main.src}
@@ -23,22 +28,19 @@ export function ProductCard({ product, priority = false }: { product: Product; p
           />
         )}
         {product.images.length > 1 && (
-          <span className="absolute bottom-3 left-3 rounded-full bg-background/90 px-2.5 py-1 text-xs font-semibold">
+          <span className="absolute bottom-2 left-2 rounded-full bg-background/90 px-2 py-1 text-[10px] font-semibold sm:bottom-3 sm:left-3 sm:text-xs">
             {product.images.length} fotos
           </span>
         )}
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-4 sm:p-5">
-        <span className="eyebrow text-primary">{product.category}</span>
-        <h3 className="text-lg font-extrabold leading-snug">{product.title}</h3>
-        <p className="line-clamp-2 text-sm text-muted-foreground">{product.summary}</p>
-        <div className="mt-auto flex items-center justify-between pt-3">
-          <span className="min-w-0 pr-3 text-xs leading-relaxed text-muted-foreground">
-            {product.links.length}{" "}
-            {product.links.length === 1 ? "plataforma" : "plataformas"} ·{" "}
-            {product.links.map((l) => PLATFORMS[l.platform].name).join(", ")}
+      <div className="flex flex-1 flex-col gap-2 p-3 sm:p-4">
+        <span className="truncate text-[10px] font-semibold text-muted-foreground sm:text-xs">{product.category}</span>
+        <h3 className="line-clamp-2 min-h-10 text-sm font-bold leading-5 sm:min-h-12 sm:text-lg sm:leading-6">{product.title}</h3>
+        <div className="mt-auto grid grid-cols-[minmax(0,1fr)_auto] items-end gap-1 pt-2">
+          <span className="flex min-w-0 flex-wrap gap-1">
+            {platforms.map((name) => <span key={name} className="rounded-md bg-secondary px-2 py-1 text-[10px] font-semibold text-secondary-foreground sm:text-xs">{name}</span>)}
           </span>
-          <ArrowUpRight aria-hidden className="size-9 shrink-0 rounded-full bg-primary p-2 text-primary-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          <ArrowUpRight aria-hidden className="size-7 shrink-0 rounded-full bg-secondary p-1.5 text-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground sm:size-8" />
         </div>
       </div>
     </Link>
