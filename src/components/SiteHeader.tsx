@@ -1,5 +1,8 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 
+const navLinkClass = "inline-flex min-h-11 items-center justify-center rounded-lg border-b-2 border-transparent px-3 py-2 font-bold transition-colors hover:bg-accent hover:text-primary focus-visible:outline-3 focus-visible:outline-ring";
+const activeNavProps = { className: "border-primary bg-accent text-primary" };
+
 export function SiteHeader() {
   // The catalog link only helps inside a product page; on the catalog itself it
   // would just point at the page already open.
@@ -9,31 +12,31 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-30 border-b bg-background/85 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:px-6 lg:h-20 lg:flex-row lg:items-center lg:justify-between lg:py-0">
-        <Link to="/" className="flex items-center gap-2" aria-label="DealFactory4, inicio">
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-4 sm:px-6 xl:min-h-24 xl:flex-row xl:items-center xl:justify-between">
+        <Link to="/" className="flex shrink-0 items-center gap-2" aria-label="DealFactory4, inicio">
           <span className="grid size-8 place-items-center rounded-lg bg-primary font-display text-sm font-bold text-primary-foreground">
             D4
           </span>
-          <span className="font-display text-lg font-bold tracking-tight">DealFactory4</span>
+          <span className="font-display text-xl font-bold tracking-tight">DealFactory4</span>
         </Link>
-        <nav aria-label="Navegación principal" className="flex flex-wrap items-center gap-x-4 gap-y-3 text-xs font-medium text-muted-foreground sm:gap-x-5 sm:text-sm">
-          <Link to="/productos" activeProps={{ className: "text-primary" }} className="font-bold transition-colors hover:text-primary">
+        <nav aria-label="Navegación principal" className="flex min-w-0 flex-wrap items-center gap-1 text-base text-foreground sm:text-lg">
+          <Link to="/productos" activeProps={activeNavProps} className={navLinkClass}>
             Productos
           </Link>
-          <Link to="/quienes-somos" activeProps={{ className: "text-primary" }} className="transition-colors hover:text-primary">
+          <Link to="/quienes-somos" activeProps={activeNavProps} className={navLinkClass}>
             Quiénes somos
           </Link>
-          <Link to="/hacoo" activeProps={{ className: "text-primary" }} className="transition-colors hover:text-primary">
+          <Link to="/hacoo" activeProps={activeNavProps} className={navLinkClass}>
             Hacoo
           </Link>
-          <Link to="/canal-telegram" activeProps={{ className: "text-primary" }} className="font-bold transition-colors hover:text-primary">
+          <Link to="/canal-telegram" activeProps={activeNavProps} className={navLinkClass}>
             Canal de Telegram
           </Link>
-          <Link to="/guia-de-compra" activeProps={{ className: "text-primary" }} className="transition-colors hover:text-primary">
+          <Link to="/guia-de-compra" activeProps={activeNavProps} className={navLinkClass}>
             Guía de compra
           </Link>
           {!onCatalogHome && (
-            <Link to="/" className="transition-colors hover:text-foreground">
+            <Link to="/" className={navLinkClass}>
               Catálogo
             </Link>
           )}
