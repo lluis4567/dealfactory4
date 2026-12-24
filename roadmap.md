@@ -7,3 +7,9 @@
 - [x] Comprobar tarjetas, fichas y galerías en ordenador y móvil, y verificar que todos los archivos HD existen.
 - [ ] Los cinco productos iniciales conservan sus fotos: necesitan originales HD equivalentes que no están identificados en media-hd (zapatillas varios modelos, Copenhagen, chaqueta, reloj y BECAY).
 - [x] Crear las fichas de los canales de Telegram (756 de Hacoo/Yepexpress y 118 de agentes con cuatro enlaces) y la pestaña «Productos» con dos portadas.
+
+- [ ] Revisar categorías y mejorar los textos importados con información verificable.
+- [ ] Dar a Yepexpress una portada propia junto a Hacoo y agentes chinos.
+- [ ] Añadir compartir fichas en WhatsApp y Telegram.
+- [ ] Ordenar el catálogo por novedades o nombre y añadir categorías rápidas.
+- [ ] Comprobar filtros combinados, orden, portadas y compartir en ordenador y móvil.

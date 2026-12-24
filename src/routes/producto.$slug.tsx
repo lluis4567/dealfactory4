@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import { PlatformLinks } from "@/components/PlatformLinks";
 import { ProductGallery } from "@/components/ProductGallery";
 import { ProductCard } from "@/components/ProductCard";
+import { ProductShare } from "@/components/ProductShare";
 import { productQuery, productsQuery } from "@/data/catalog.functions";
 import { relatedProducts } from "@/data/catalog-filter";
 
@@ -85,6 +86,15 @@ function ProductPage() {
             <p className="mt-3 text-muted-foreground">{product.description}</p>
           </div>
           <PlatformLinks product={product} />
+          <div className="rounded-xl bg-secondary/60 p-4">
+            <p className="eyebrow mb-2 text-primary">Antes de comprar</p>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              <li>Comprueba las medidas o la guía de tallas de la plataforma.</li>
+              <li>Elige el modelo y el color exactos antes de pagar.</li>
+              <li>Revisa el precio final, el envío y las condiciones de devolución.</li>
+            </ul>
+          </div>
+          <ProductShare product={product} />
         </div>
       </div>
 

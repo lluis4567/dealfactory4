@@ -4,6 +4,21 @@ export type CatalogPlatformFilter = "" | "agentes" | "hacoo" | "yepexpress";
 
 const AGENT_PLATFORMS: PlatformId[] = ["hipobuy", "oopbuy", "gtbuy", "usfans"];
 
+export type CatalogSort = "novedades" | "nombre-asc" | "nombre-desc";
+
+/** Stable ordering; novedades means recently added to this website, not release date. */
+export function sortProducts(products: Product[], order: CatalogSort): Product[] {
+  const timestamp = (p: Product) => {
+    const value = Date.parse(p.createdAt ?? "");
+    return Number.isNaN(value) ? 0 : value;
+  };
+  return [...products].sort((a, b) => {
+    if (order === "novedades") return timestamp(b) - timestamp(a);
+    const compared = a.title.localeCompare(b.title, "es", { sensitivity: "base", numeric: true });
+    return order === "nombre-desc" ? -compared : compared;
+  });
+}
+
 /** Lowercase and strip accents so "camisón" matches "CAMISON". */
 export function normalizeText(text: string): string {
   return text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().trim();

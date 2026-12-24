@@ -7,13 +7,14 @@ import { DiscountTutorial } from "@/components/DiscountTutorial";
 import { AgentRegistration } from "@/components/AgentRegistration";
 import { ProductCard } from "@/components/ProductCard";
 import { categoriesQuery, productsQuery } from "@/data/catalog.functions";
-import { filterProducts, type CatalogPlatformFilter } from "@/data/catalog-filter";
+import { filterProducts, sortProducts, type CatalogPlatformFilter, type CatalogSort } from "@/data/catalog-filter";
 
 const catalogSearchSchema = z.object({
   q: fallback(z.string(), "").optional(),
   categoria: fallback(z.string(), "").optional(),
   plataforma: fallback(z.string(), "").optional(),
   mostrar: fallback(z.number(), 0).optional(),
+  orden: fallback(z.string(), "").optional(),
 });
 
 /** Cards shown at first and added by each «Ver más productos». */
@@ -79,29 +80,32 @@ function Index() {
     plataforma === "agentes" || plataforma === "hacoo" || plataforma === "yepexpress"
       ? plataforma
       : "";
-  const results = filterProducts(products, {
+  const order: CatalogSort = search.orden === "nombre-asc" || search.orden === "nombre-desc" ? search.orden : "novedades";
+  const results = sortProducts(filterProducts(products, {
     query: q,
     category: activeCategory,
     platform: activePlatform,
-  });
+  }), order);
   const shown = Math.max(PAGE_SIZE, Math.floor(search.mostrar ?? 0));
   const visible = results.slice(0, shown);
   const filtering = q.trim() !== "" || activeCategory !== "" || activePlatform !== "";
 
   // Empty values are dropped so the address stays clean ("/" instead of "/?q=").
-  const setSearch = (next: { q?: string; categoria?: string; plataforma?: string }) =>
+  const setSearch = (next: { q?: string; categoria?: string; plataforma?: string; orden?: string }) =>
     navigate({
       search: (prev) => {
         const merged = {
           q: prev.q ?? "",
           categoria: prev.categoria ?? "",
           plataforma: prev.plataforma ?? "",
+          orden: prev.orden ?? "",
           ...next,
         };
         return {
           ...(merged.q ? { q: merged.q } : {}),
           ...(merged.categoria ? { categoria: merged.categoria } : {}),
           ...(merged.plataforma ? { plataforma: merged.plataforma } : {}),
+          ...(merged.orden ? { orden: merged.orden } : {}),
         };
       },
       replace: true,
@@ -155,7 +159,22 @@ function Index() {
           <p className="eyebrow mb-2">Encuentra lo que buscas</p>
           <h2 id="productos" className="text-3xl font-extrabold uppercase sm:text-4xl">{activeCategory || "Productos"}<span className="text-primary">.</span></h2>
         </div>
-        <div className="mb-6 grid items-end gap-4 rounded-xl border bg-secondary/60 p-4 lg:grid-cols-[1.4fr_2fr]">
+        <div className="mb-5 flex flex-wrap gap-2" aria-label="Categorías rápidas">
+          {[
+            ["Todo", ""], ["Calzado", "Calzado"], ["Camisetas", "Camisetas y tops"],
+            ["Sudaderas", "Sudaderas"], ["Chaquetas", "Chaquetas, chalecos y abrigos"],
+            ["Pantalones", "Pantalones"], ["Accesorios", "Accesorios"],
+          ].map(([label, value]) => (
+            <button
+              key={label}
+              type="button"
+              aria-pressed={activeCategory === value}
+              onClick={() => setSearch({ categoria: value ?? "" })}
+              className={`min-h-11 rounded-full border px-4 text-sm font-bold transition-colors focus-visible:outline-3 focus-visible:outline-ring ${activeCategory === value ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary hover:text-primary"}`}
+            >{label}</button>
+          ))}
+        </div>
+        <div className="mb-6 grid items-end gap-4 rounded-xl border bg-secondary/60 p-4 lg:grid-cols-[1fr_2.4fr]">
           <div className="relative">
             <Search
               aria-hidden
@@ -182,7 +201,7 @@ function Index() {
             )}
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-3">
             <label className="flex flex-col gap-1.5">
               <span className="eyebrow">Categoría</span>
               <select
@@ -213,6 +232,18 @@ function Index() {
                 <option value="yepexpress">Yepexpress</option>
               </select>
             </label>
+            <label className="flex flex-col gap-1.5">
+              <span className="eyebrow">Ordenar por</span>
+              <select
+                value={order}
+                onChange={(e) => setSearch({ orden: e.target.value })}
+                className="search-input cursor-pointer px-4"
+              >
+                <option value="novedades">Novedades</option>
+                <option value="nombre-asc">Nombre: A–Z</option>
+                <option value="nombre-desc">Nombre: Z–A</option>
+              </select>
+            </label>
           </div>
         </div>
 
@@ -222,6 +253,7 @@ function Index() {
             {results.length} {results.length === 1 ? "producto" : "productos"}
           </span>
         </div>
+        {order === "novedades" && <p className="mb-5 text-xs text-muted-foreground">Novedades: los productos añadidos más recientemente a la web.</p>}
 
         {results.length === 0 ? (
           <div className="rounded-2xl border-2 border-dashed px-6 py-14 text-center">

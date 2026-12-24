@@ -7,16 +7,16 @@ import { filterProducts } from "@/data/catalog-filter";
 export const Route = createFileRoute("/productos")({
   head: () => ({
     meta: [
-      { title: "Productos Hacoo y de agentes chinos · DealFactory4" },
+      { title: "Productos Hacoo, Yepexpress y agentes chinos · DealFactory4" },
       {
         name: "description",
         content:
-          "Elige cómo quieres comprar: productos con enlace de Hacoo o productos con los enlaces de los cuatro agentes chinos.",
+          "Elige tu catálogo: Hacoo, Yepexpress o agentes chinos. Fotos y enlaces para comprar en cada plataforma.",
       },
-      { property: "og:title", content: "Productos Hacoo y de agentes chinos · DealFactory4" },
+      { property: "og:title", content: "Productos Hacoo, Yepexpress y agentes chinos · DealFactory4" },
       {
         property: "og:description",
-        content: "Dos catálogos: productos de Hacoo y productos de agentes chinos.",
+        content: "Tres catálogos: Hacoo, Yepexpress y agentes chinos. Elige dónde comprar.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -44,7 +44,6 @@ function ProductsPage() {
   const { data: products } = useSuspenseQuery(productsQuery());
   const count = (platform: "hacoo" | "agentes" | "yepexpress") =>
     filterProducts(products, { query: "", category: "", platform }).length;
-  const yepexpress = count("yepexpress");
 
   const covers = [
     {
@@ -55,8 +54,15 @@ function ProductsPage() {
       total: count("hacoo"),
     },
     {
-      platform: "agentes" as const,
+      platform: "yepexpress" as const,
       number: "02",
+      title: "Productos Yepexpress",
+      detail: "Fotos y enlace directo a Yepexpress. Consulta el código DF14 y sus condiciones en cada ficha.",
+      total: count("yepexpress"),
+    },
+    {
+      platform: "agentes" as const,
+      number: "03",
       title: "Productos de agentes chinos",
       detail: "Cada producto con sus enlaces de Hipobuy, Oopbuy, GTBuy y USFans: tú eliges el agente.",
       total: count("agentes"),
@@ -65,7 +71,7 @@ function ProductsPage() {
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-      <p className="eyebrow mb-2">Dos formas de comprar</p>
+      <p className="eyebrow mb-2">Tres formas de comprar</p>
       <h1 className="text-4xl font-extrabold uppercase leading-[0.95] tracking-tight sm:text-6xl">
         Elige tu catálogo<span className="text-primary">.</span>
       </h1>
@@ -73,7 +79,7 @@ function ProductsPage() {
         Los productos están separados según dónde se compran. Entra en el que te interese.
       </p>
 
-      <div className="mt-8 grid gap-5 md:grid-cols-2">
+      <div className="mt-8 grid gap-5 md:grid-cols-3">
         {covers.map((cover) => (
           <Link
             key={cover.platform}
@@ -99,14 +105,6 @@ function ProductsPage() {
         ))}
       </div>
 
-      {yepexpress > 0 && (
-        <p className="mt-6 text-sm text-muted-foreground">
-          También tenemos {yepexpress} productos que se compran en Yepexpress.{" "}
-          <Link to="/" search={{ plataforma: "yepexpress" }} hash="productos" className="font-semibold text-primary">
-            Ver productos Yepexpress
-          </Link>
-        </p>
-      )}
     </main>
   );
 }
