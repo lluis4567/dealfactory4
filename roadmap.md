@@ -1,4 +1,5 @@
 # Tareas
+- [x] Rehacer la ocultación del vídeo de Telegram sin bloques oscuros, actualizar la portada y comprobar la reproducción.
 - [x] Ocultar los nombres de marca en cada fotograma del vídeo del canal y en su portada, sustituirlo y comprobar la reproducción.
 - [x] Añadir «Quiénes somos», guía «Hacoo» y página del canal con el vídeo y enlace de Telegram.
 - [x] Comprobar nuevas páginas, reproducción del vídeo y navegación en ordenador y móvil.

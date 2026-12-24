@@ -1,7 +1,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, Send } from "lucide-react";
-import channelVideo from "@/assets/telegram/canal-nombres-ocultos.mp4.asset.json";
-import channelPoster from "@/assets/telegram/canal-nombres-ocultos.jpg.asset.json";
+import channelVideo from "@/assets/telegram/canal-textos-integrados.mp4.asset.json";
+import channelPoster from "@/assets/telegram/canal-textos-integrados.jpg.asset.json";
 
 export const Route = createFileRoute("/canal-telegram")({
   head: () => ({ meta: [
@@ -28,7 +28,7 @@ function TelegramPage() {
           <p className="mt-8 max-w-lg text-sm leading-relaxed text-ink-foreground/60">Las compras se realizan en las plataformas externas, no en el canal ni en esta web.</p>
         </div>
         <div className="mx-auto w-full max-w-[300px]">
-          <video controls playsInline preload="none" poster={channelPoster.url} aria-label="Muestra del canal de Telegram de DealFactory4" className="aspect-[6/13] w-full rounded-2xl bg-photo object-contain shadow-lift">
+          <video controls playsInline preload="none" poster={channelPoster.url} aria-label="Muestra del canal de Telegram de DealFactory4" className="aspect-[1/2] w-full rounded-2xl bg-photo object-contain shadow-lift">
             <source src={channelVideo.url} type="video/mp4" />Tu navegador no puede reproducir este vídeo.
           </video>
           <p className="mt-3 text-center text-xs text-ink-foreground/60">Dale al play para ver el canal por dentro.</p>

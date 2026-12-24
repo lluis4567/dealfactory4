@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Send } from "lucide-react";
-import poster from "@/assets/telegram/canal-nombres-ocultos.jpg.asset.json";
+import poster from "@/assets/telegram/canal-textos-integrados.jpg.asset.json";
 
 export function TelegramCommunity() {
   return (
