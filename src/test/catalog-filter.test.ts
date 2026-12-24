@@ -99,6 +99,15 @@ describe("Filtro por plataforma", () => {
         }),
       ),
     ).toEqual(["sudadera-copenhagen"]);
+    expect(
+      slugs(
+        filterProducts([zapatillas, sudadera, yepexpress], {
+          query: "",
+          category: "",
+          platform: "yepexpress",
+        }),
+      ),
+    ).toEqual(["producto-yepexpress"]);
   });
 
   it("a mixed product appears in both platform filters", () => {

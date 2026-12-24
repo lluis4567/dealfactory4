@@ -77,6 +77,9 @@ export type ProductRow = {
   featured?: boolean | null;
 } & { [P in PlatformId as `${P}_url`]: string | null };
 
+/** Catalog lists skip the long description; only the product page reads it. */
+export const PRODUCT_LIST_COLUMNS = PRODUCT_COLUMNS.replace(" description,", "");
+
 export function rowToProduct(row: ProductRow): Product {
   const photos = row.images.filter((src) => src.trim() !== "");
   return {

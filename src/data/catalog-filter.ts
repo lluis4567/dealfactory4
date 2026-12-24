@@ -1,6 +1,6 @@
 import type { PlatformId, Product } from "@/data/products";
 
-export type CatalogPlatformFilter = "" | "agentes" | "hacoo";
+export type CatalogPlatformFilter = "" | "agentes" | "hacoo" | "yepexpress";
 
 const AGENT_PLATFORMS: PlatformId[] = ["hipobuy", "oopbuy", "gtbuy", "usfans"];
 
@@ -22,8 +22,8 @@ export function filterProducts(
   return products.filter((p) => {
     const matchesPlatform =
       !platform ||
-      (platform === "hacoo"
-        ? p.links.some((link) => link.platform === "hacoo")
+      (platform === "hacoo" || platform === "yepexpress"
+        ? p.links.some((link) => link.platform === platform)
         : p.links.some((link) => AGENT_PLATFORMS.includes(link.platform)));
     return (
       matchesPlatform &&

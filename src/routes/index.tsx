@@ -13,7 +13,11 @@ const catalogSearchSchema = z.object({
   q: fallback(z.string(), "").optional(),
   categoria: fallback(z.string(), "").optional(),
   plataforma: fallback(z.string(), "").optional(),
+  mostrar: fallback(z.number(), 0).optional(),
 });
+
+/** Cards shown at first and added by each «Ver más productos». */
+const PAGE_SIZE = 48;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -72,12 +76,16 @@ function Index() {
   const categories = allCategories;
   const activeCategory = categories.includes(categoria) ? categoria : "";
   const activePlatform: CatalogPlatformFilter =
-    plataforma === "agentes" || plataforma === "hacoo" ? plataforma : "";
+    plataforma === "agentes" || plataforma === "hacoo" || plataforma === "yepexpress"
+      ? plataforma
+      : "";
   const results = filterProducts(products, {
     query: q,
     category: activeCategory,
     platform: activePlatform,
   });
+  const shown = Math.max(PAGE_SIZE, Math.floor(search.mostrar ?? 0));
+  const visible = results.slice(0, shown);
   const filtering = q.trim() !== "" || activeCategory !== "" || activePlatform !== "";
 
   // Empty values are dropped so the address stays clean ("/" instead of "/?q=").
@@ -202,6 +210,7 @@ function Index() {
                 <option value="">Todos</option>
                 <option value="agentes">Agentes chinos</option>
                 <option value="hacoo">Hacoo</option>
+                <option value="yepexpress">Yepexpress</option>
               </select>
             </label>
           </div>
@@ -227,10 +236,10 @@ function Index() {
           </div>
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {results.map((p) => (
+            {visible.map((p) => (
               <ProductCard key={p.slug} product={p} />
             ))}
-            {!filtering && (
+            {!filtering && visible.length === results.length && (
               <div className="hidden flex-col items-center justify-center rounded-2xl border-2 border-dashed p-8 text-center sm:flex">
                 <p className="font-display text-lg font-bold">Más productos muy pronto</p>
                 <p className="mt-1 text-sm text-muted-foreground">
@@ -238,6 +247,26 @@ function Index() {
                 </p>
               </div>
             )}
+          </div>
+        )}
+        {visible.length < results.length && (
+          <div className="mt-8 flex flex-col items-center gap-3">
+            <p className="text-sm text-muted-foreground">
+              Mostrando {visible.length} de {results.length} productos
+            </p>
+            <button
+              type="button"
+              onClick={() =>
+                navigate({
+                  search: (prev) => ({ ...prev, mostrar: shown + PAGE_SIZE }),
+                  replace: true,
+                  resetScroll: false,
+                })
+              }
+              className="inline-flex min-h-12 items-center rounded-lg bg-primary px-6 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/85"
+            >
+              Ver más productos
+            </button>
           </div>
         )}
       </section>

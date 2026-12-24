@@ -6,3 +6,4 @@
 - [x] Sustituir las coincidencias verificadas: 145 productos actualizados más la gorra inicial; montajes separados y fotos repetidas eliminadas.
 - [x] Comprobar tarjetas, fichas y galerías en ordenador y móvil, y verificar que todos los archivos HD existen.
 - [ ] Los cinco productos iniciales conservan sus fotos: necesitan originales HD equivalentes que no están identificados en media-hd (zapatillas varios modelos, Copenhagen, chaqueta, reloj y BECAY).
+- [x] Crear las fichas de los canales de Telegram (756 de Hacoo/Yepexpress y 118 de agentes con cuatro enlaces) y la pestaña «Productos» con dos portadas.

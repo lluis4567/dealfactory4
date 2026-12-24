@@ -17,6 +17,9 @@ export function SiteHeader() {
           <span className="font-display text-lg font-bold tracking-tight">DealFactory4</span>
         </Link>
         <nav aria-label="Navegación principal" className="flex flex-wrap items-center gap-x-4 gap-y-3 text-xs font-medium text-muted-foreground sm:gap-x-5 sm:text-sm">
+          <Link to="/productos" activeProps={{ className: "text-primary" }} className="font-bold transition-colors hover:text-primary">
+            Productos
+          </Link>
           <Link to="/quienes-somos" activeProps={{ className: "text-primary" }} className="transition-colors hover:text-primary">
             Quiénes somos
           </Link>

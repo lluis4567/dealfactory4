@@ -2,7 +2,7 @@ import { queryOptions } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
-import { PRODUCT_COLUMNS, rowToProduct, type Product } from "@/data/products";
+import { PRODUCT_COLUMNS, PRODUCT_LIST_COLUMNS, rowToProduct, type Product, type ProductRow } from "@/data/products";
 
 /** Public read-only client: RLS only lets it see published products. */
 function publicClient() {
@@ -28,14 +28,25 @@ function publicClient() {
 
 export const listProducts = createServerFn({ method: "GET" }).handler(
   async (): Promise<Product[]> => {
-    const { data, error } = await publicClient()
-      .from("products")
-      .select(PRODUCT_COLUMNS)
-      .eq("published", true)
-      .order("position")
-      .order("created_at");
-    if (error) throw new Error(`No se pudo cargar el catálogo: ${error.message}`);
-    return data.map(rowToProduct);
+    // The API returns at most 1000 rows per request, so read the catalog in pages.
+    const client = publicClient();
+    const pageSize = 1000;
+    const rows: Omit<ProductRow, "description">[] = [];
+    for (let from = 0; ; from += pageSize) {
+      const { data, error } = await client
+        .from("products")
+        .select(PRODUCT_LIST_COLUMNS)
+        .eq("published", true)
+        .order("position")
+        .order("created_at")
+        .order("slug")
+        .range(from, from + pageSize - 1)
+        .overrideTypes<Omit<ProductRow, "description">[], { merge: false }>();
+      if (error) throw new Error(`No se pudo cargar el catálogo: ${error.message}`);
+      rows.push(...data);
+      if (data.length < pageSize) break;
+    }
+    return rows.map((row) => rowToProduct({ ...row, description: "" }));
   },
 );
 
