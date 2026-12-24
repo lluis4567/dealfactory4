@@ -8,7 +8,7 @@ import { AgentRegistration } from "@/components/AgentRegistration";
 import { ProductCard } from "@/components/ProductCard";
 import { TelegramCommunity } from "@/components/TelegramCommunity";
 import { categoriesQuery, productsQuery } from "@/data/catalog.functions";
-import { filterProducts, sortProducts, type CatalogPlatformFilter, type CatalogSort } from "@/data/catalog-filter";
+import { filterProducts, isNewProduct, sortProducts, today, type CatalogPlatformFilter, type CatalogSort } from "@/data/catalog-filter";
 
 const catalogSearchSchema = z.object({
   q: fallback(z.string(), "").optional(),
@@ -16,6 +16,7 @@ const catalogSearchSchema = z.object({
   plataforma: fallback(z.string(), "").optional(),
   mostrar: fallback(z.number(), 0).optional(),
   orden: fallback(z.string(), "").optional(),
+  novedades: fallback(z.string(), "").optional(),
 });
 
 /** Cards shown at first and added by each «Ver más productos». */
@@ -82,17 +83,28 @@ function Index() {
       ? plataforma
       : "";
   const order: CatalogSort = search.orden === "nombre-asc" || search.orden === "nombre-desc" ? search.orden : "novedades";
-  const results = sortProducts(filterProducts(products, {
-    query: q,
-    category: activeCategory,
-    platform: activePlatform,
-  }), order);
+  const onlyNew = search.novedades === "si";
+  const now = today();
+  const results = sortProducts(
+    filterProducts(products, { query: q, category: activeCategory, platform: activePlatform }).filter(
+      (p) => !onlyNew || isNewProduct(p, now),
+    ),
+    order,
+  );
+  const platformTabs: { value: CatalogPlatformFilter; label: string }[] = [
+    { value: "", label: "Todas" },
+    { value: "hacoo", label: "Hacoo" },
+    { value: "yepexpress", label: "Yepexpress" },
+    { value: "agentes", label: "Agentes chinos" },
+  ];
+  const platformCount = (platform: CatalogPlatformFilter) =>
+    filterProducts(products, { query: "", category: "", platform }).length;
   const shown = Math.max(PAGE_SIZE, Math.floor(search.mostrar ?? 0));
   const visible = results.slice(0, shown);
-  const filtering = q.trim() !== "" || activeCategory !== "" || activePlatform !== "";
+  const filtering = q.trim() !== "" || activeCategory !== "" || activePlatform !== "" || onlyNew;
 
   // Empty values are dropped so the address stays clean ("/" instead of "/?q=").
-  const setSearch = (next: { q?: string; categoria?: string; plataforma?: string; orden?: string }) =>
+  const setSearch = (next: { q?: string; categoria?: string; plataforma?: string; orden?: string; novedades?: string }) =>
     navigate({
       search: (prev) => {
         const merged = {
@@ -100,6 +112,7 @@ function Index() {
           categoria: prev.categoria ?? "",
           plataforma: prev.plataforma ?? "",
           orden: prev.orden ?? "",
+          novedades: prev.novedades ?? "",
           ...next,
         };
         return {
@@ -107,6 +120,7 @@ function Index() {
           ...(merged.categoria ? { categoria: merged.categoria } : {}),
           ...(merged.plataforma ? { plataforma: merged.plataforma } : {}),
           ...(merged.orden ? { orden: merged.orden } : {}),
+          ...(merged.novedades ? { novedades: merged.novedades } : {}),
         };
       },
       replace: true,
@@ -159,6 +173,20 @@ function Index() {
           <p className="eyebrow mb-2">Encuentra lo que buscas</p>
           <h2 id="productos" className="text-3xl font-extrabold uppercase sm:text-4xl">{activeCategory || "Productos"}<span className="text-primary">.</span></h2>
         </div>
+        <div role="group" aria-label="Dónde comprar" className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {platformTabs.map((tab) => (
+            <button
+              key={tab.label}
+              type="button"
+              aria-pressed={activePlatform === tab.value}
+              onClick={() => setSearch({ plataforma: tab.value })}
+              className={`flex min-h-14 min-w-0 flex-col items-start justify-center rounded-xl border-2 px-4 py-2 text-left transition-colors focus-visible:outline-3 focus-visible:outline-ring ${activePlatform === tab.value ? "border-ink bg-ink text-ink-foreground" : "border-border bg-card hover:border-primary"}`}
+            >
+              <span className="w-full truncate text-sm font-extrabold uppercase tracking-tight sm:text-base">{tab.label}</span>
+              <span className={`text-xs ${activePlatform === tab.value ? "text-ink-foreground/70" : "text-muted-foreground"}`}>{platformCount(tab.value)} productos</span>
+            </button>
+          ))}
+        </div>
         <div className="mb-5 flex flex-wrap gap-2" aria-label="Categorías rápidas">
           {[
             ["Todo", ""], ["Calzado", "Calzado"], ["Camisetas", "Camisetas y tops"],
@@ -173,6 +201,12 @@ function Index() {
               className={`min-h-11 rounded-full border px-4 text-sm font-bold transition-colors focus-visible:outline-3 focus-visible:outline-ring ${activeCategory === value ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary hover:text-primary"}`}
             >{label}</button>
           ))}
+          <button
+            type="button"
+            aria-pressed={onlyNew}
+            onClick={() => setSearch({ novedades: onlyNew ? "" : "si" })}
+            className={`min-h-11 rounded-full border px-4 text-sm font-bold transition-colors focus-visible:outline-3 focus-visible:outline-ring ${onlyNew ? "border-primary bg-primary text-primary-foreground" : "border-primary/50 bg-card text-primary hover:border-primary"}`}
+          >Solo novedades</button>
         </div>
         <div className="mb-6 grid items-end gap-4 rounded-xl border bg-secondary/60 p-4 lg:grid-cols-[1fr_2.4fr]">
           <div className="relative">
@@ -201,7 +235,7 @@ function Index() {
             )}
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2">
             <label className="flex flex-col gap-1.5">
               <span className="eyebrow">Categoría</span>
               <select
@@ -218,20 +252,6 @@ function Index() {
               </select>
             </label>
 
-            <label className="flex flex-col gap-1.5">
-              <span className="eyebrow">Plataforma</span>
-              <select
-                aria-label="Plataforma"
-                value={activePlatform}
-                onChange={(e) => setSearch({ plataforma: e.target.value })}
-                className="search-input cursor-pointer px-4"
-              >
-                <option value="">Todos</option>
-                <option value="agentes">Agentes chinos</option>
-                <option value="hacoo">Hacoo</option>
-                <option value="yepexpress">Yepexpress</option>
-              </select>
-            </label>
             <label className="flex flex-col gap-1.5">
               <span className="eyebrow">Ordenar por</span>
               <select
@@ -253,14 +273,14 @@ function Index() {
             {results.length} {results.length === 1 ? "producto" : "productos"}
           </span>
         </div>
-        {order === "novedades" && <p className="mb-5 text-xs text-muted-foreground">Novedades: los productos añadidos más recientemente a la web.</p>}
+        <p className="mb-5 text-xs text-muted-foreground">«Nuevo»: productos añadidos a la web en los últimos 7 días.</p>
 
         {results.length === 0 ? (
           <div className="rounded-2xl border-2 border-dashed px-6 py-14 text-center">
             <p className="font-display text-lg font-bold">No se encontraron productos</p>
             <button
               type="button"
-              onClick={() => setSearch({ q: "", categoria: "", plataforma: "" })}
+              onClick={() => setSearch({ q: "", categoria: "", plataforma: "", novedades: "" })}
               className="mt-3 text-sm font-semibold text-primary"
             >
               Ver todo el catálogo
@@ -269,7 +289,7 @@ function Index() {
         ) : (
           <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
             {visible.map((p) => (
-              <ProductCard key={p.slug} product={p} />
+              <ProductCard key={p.slug} product={p} isNew={isNewProduct(p, now)} />
             ))}
             {!filtering && visible.length === results.length && (
               <div className="hidden flex-col items-center justify-center rounded-2xl border-2 border-dashed p-8 text-center sm:flex">

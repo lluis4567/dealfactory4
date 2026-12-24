@@ -6,7 +6,9 @@ import { ProductGallery } from "@/components/ProductGallery";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductShare } from "@/components/ProductShare";
 import { productQuery, productsQuery } from "@/data/catalog.functions";
-import { relatedProducts } from "@/data/catalog-filter";
+import { isNewProduct, relatedProducts, today } from "@/data/catalog-filter";
+import { productShareImage } from "@/data/product-sharing";
+import { FavoriteButton } from "@/components/FavoriteButton";
 
 export const Route = createFileRoute("/producto/$slug")({
   loader: async ({ context, params }) => {
@@ -21,6 +23,7 @@ export const Route = createFileRoute("/producto/$slug")({
       return { meta: [{ title: "Producto no encontrado · DealFactory4" }, { name: "robots", content: "noindex" }] };
     }
     const title = `${p.title} · DealFactory4`;
+    const image = productShareImage(p.images);
     return {
       meta: [
         { title },
@@ -28,7 +31,17 @@ export const Route = createFileRoute("/producto/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: p.summary },
         { property: "og:type", content: "product" },
+        { property: "og:site_name", content: "DealFactory4" },
         { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: p.summary },
+        ...(image
+          ? [
+              { property: "og:image", content: image },
+              { property: "og:image:alt", content: p.title },
+              { name: "twitter:image", content: image },
+            ]
+          : []),
       ],
     };
   },
@@ -66,6 +79,7 @@ function ProductPage() {
   const { data: all } = useSuspenseQuery(productsQuery());
   if (!product) return null;
   const related = relatedProducts(all, product);
+  const now = today();
 
   return (
     <main className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -85,6 +99,12 @@ function ProductPage() {
             <h1 className="text-3xl font-extrabold leading-[1.05] tracking-tight sm:text-4xl">{product.title}</h1>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{product.summary}</p>
           </div>
+          <FavoriteButton
+            slug={product.slug}
+            title={product.title}
+            withLabel
+            className="-mt-2 min-h-11 self-start rounded-lg border bg-card px-4 text-sm font-semibold hover:border-primary hover:text-primary"
+          />
           <PlatformLinks product={product} />
           <section aria-label="Detalles del producto" className="border-t pt-5">
             <h2 className="mb-3 text-lg font-bold">Los detalles</h2>
@@ -109,7 +129,7 @@ function ProductPage() {
           </h2>
           <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
             {related.map((p) => (
-              <ProductCard key={p.slug} product={p} />
+              <ProductCard key={p.slug} product={p} isNew={isNewProduct(p, now)} />
             ))}
           </div>
         </section>

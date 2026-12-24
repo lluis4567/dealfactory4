@@ -19,6 +19,20 @@ export function sortProducts(products: Product[], order: CatalogSort): Product[]
   });
 }
 
+/** A product counts as «Nuevo» while it was added to the website within this many days. */
+export const NEW_PRODUCT_DAYS = 7;
+const DAY_MS = 86_400_000;
+
+/** Start of the current UTC day, so server and browser renders agree on what is new. */
+export function today(): number {
+  return Math.floor(Date.now() / DAY_MS) * DAY_MS;
+}
+
+export function isNewProduct(product: Pick<Product, "createdAt">, now: number): boolean {
+  const added = Date.parse(product.createdAt ?? "");
+  return !Number.isNaN(added) && now - added < NEW_PRODUCT_DAYS * DAY_MS;
+}
+
 /** Lowercase and strip accents so "camisón" matches "CAMISON". */
 export function normalizeText(text: string): string {
   return text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().trim();

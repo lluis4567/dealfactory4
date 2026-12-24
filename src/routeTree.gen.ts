@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CanalTelegramRouteImport } from './routes/canal-telegram'
+import { Route as FavoritosRouteImport } from './routes/favoritos'
 import { Route as GuiaDeCompraRouteImport } from './routes/guia-de-compra'
 import { Route as HacooRouteImport } from './routes/hacoo'
 import { Route as ProductosRouteImport } from './routes/productos'
@@ -25,6 +26,11 @@ const IndexRoute = IndexRouteImport.update({
 const CanalTelegramRoute = CanalTelegramRouteImport.update({
   id: '/canal-telegram',
   path: '/canal-telegram',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FavoritosRoute = FavoritosRouteImport.update({
+  id: '/favoritos',
+  path: '/favoritos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GuiaDeCompraRoute = GuiaDeCompraRouteImport.update({
@@ -56,6 +62,7 @@ const ProductoSlugRoute = ProductoSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/canal-telegram': typeof CanalTelegramRoute
+  '/favoritos': typeof FavoritosRoute
   '/guia-de-compra': typeof GuiaDeCompraRoute
   '/hacoo': typeof HacooRoute
   '/productos': typeof ProductosRoute
@@ -65,6 +72,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/canal-telegram': typeof CanalTelegramRoute
+  '/favoritos': typeof FavoritosRoute
   '/guia-de-compra': typeof GuiaDeCompraRoute
   '/hacoo': typeof HacooRoute
   '/productos': typeof ProductosRoute
@@ -75,6 +83,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/canal-telegram': typeof CanalTelegramRoute
+  '/favoritos': typeof FavoritosRoute
   '/guia-de-compra': typeof GuiaDeCompraRoute
   '/hacoo': typeof HacooRoute
   '/productos': typeof ProductosRoute
@@ -86,6 +95,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/canal-telegram'
+    | '/favoritos'
     | '/guia-de-compra'
     | '/hacoo'
     | '/productos'
@@ -95,6 +105,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/canal-telegram'
+    | '/favoritos'
     | '/guia-de-compra'
     | '/hacoo'
     | '/productos'
@@ -104,6 +115,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/canal-telegram'
+    | '/favoritos'
     | '/guia-de-compra'
     | '/hacoo'
     | '/productos'
@@ -114,6 +126,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CanalTelegramRoute: typeof CanalTelegramRoute
+  FavoritosRoute: typeof FavoritosRoute
   GuiaDeCompraRoute: typeof GuiaDeCompraRoute
   HacooRoute: typeof HacooRoute
   ProductosRoute: typeof ProductosRoute
@@ -135,6 +148,13 @@ declare module '@tanstack/react-router' {
       path: '/canal-telegram'
       fullPath: '/canal-telegram'
       preLoaderRoute: typeof CanalTelegramRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/favoritos': {
+      id: '/favoritos'
+      path: '/favoritos'
+      fullPath: '/favoritos'
+      preLoaderRoute: typeof FavoritosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guia-de-compra': {
@@ -178,6 +198,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CanalTelegramRoute: CanalTelegramRoute,
+  FavoritosRoute: FavoritosRoute,
   GuiaDeCompraRoute: GuiaDeCompraRoute,
   HacooRoute: HacooRoute,
   ProductosRoute: ProductosRoute,

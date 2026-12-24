@@ -174,3 +174,15 @@ describe("Productos relacionados", () => {
     expect(relatedProducts(all, cur).map((p) => p.slug)).toEqual(["d", "c", "b"]);
   });
 });
+
+describe("Novedades", () => {
+  const now = Date.parse("2026-12-24T00:00:00Z");
+  it("marca como nuevo lo añadido en los últimos 7 días", async () => {
+    const { isNewProduct } = await import("@/data/catalog-filter");
+    expect(isNewProduct({ createdAt: "2026-12-22T10:00:00Z" }, now)).toBe(true);
+    expect(isNewProduct({ createdAt: "2026-12-24T18:00:00Z" }, now)).toBe(true);
+    expect(isNewProduct({ createdAt: "2026-12-17T00:00:00Z" }, now)).toBe(false);
+    expect(isNewProduct({ createdAt: "2026-11-18T00:00:00Z" }, now)).toBe(false);
+    expect(isNewProduct({}, now)).toBe(false);
+  });
+});

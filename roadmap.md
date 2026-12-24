@@ -20,3 +20,5 @@
 - [x] Crear tres portadas editoriales sin marcas para los catálogos.
 - [x] Ordenar visualmente las fichas y añadir un bloque del canal de Telegram.
 - [x] Comprobar nueva estética, navegación, vídeos y filtros en móvil y ordenador.
+
+- [x] Favoritos, filtro de plataforma visible, etiqueta y filtro de novedades y vista previa al compartir, comprobados en móvil y ordenador.
