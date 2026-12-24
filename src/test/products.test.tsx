@@ -109,6 +109,9 @@ describe("Product on both kinds of platform", () => {
 });
 
 describe("Product pages", () => {
+  it("conserva la fecha real de incorporación para ordenar novedades", () => {
+    expect(rowToProduct(row({ created_at: "2026-12-24T12:00:00Z" })).createdAt).toBe("2026-12-24T12:00:00Z");
+  });
   it.each(["zapatillas-varios-modelos", "sudadera-copenhagen"])("/producto/%s has a page", (slug) => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes(`/producto/${slug}`).at(-1)?.routeId).toBe("/producto/$slug");

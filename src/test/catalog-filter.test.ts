@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { categoriesWithProducts, filterProducts } from "@/data/catalog-filter";
+import { categoriesWithProducts, filterProducts, sortProducts } from "@/data/catalog-filter";
 import type { Product } from "@/data/products";
 
 function product(slug: string, title: string, category: string): Product {
@@ -18,6 +18,30 @@ const jersey = product("jersey-punto", "Jersey de punto acanalado", "Jerséis y 
 const all = [zapatillas, sudadera, jersey];
 
 const slugs = (list: Product[]) => list.map((p) => p.slug);
+
+describe("Orden del catálogo", () => {
+  const older = { ...product("a", "Ábrigo", "Accesorios"), createdAt: "2026-01-01T00:00:00Z" };
+  const newer = { ...product("z", "Zapatillas", "Calzado"), createdAt: "2026-12-24T00:00:00Z" };
+  it("novedades prioriza la fecha de incorporación, sin cambiar el listado original", () => {
+    const original = [older, newer];
+    expect(slugs(sortProducts(original, "novedades"))).toEqual(["z", "a"]);
+    expect(slugs(original)).toEqual(["a", "z"]);
+  });
+  it("ordena por nombre A–Z y Z–A", () => {
+    expect(slugs(sortProducts([newer, older], "nombre-asc"))).toEqual(["a", "z"]);
+    expect(slugs(sortProducts([older, newer], "nombre-desc"))).toEqual(["z", "a"]);
+  });
+  it("conserva el orden anterior si las fechas coinciden o faltan", () => {
+    expect(slugs(sortProducts(all, "novedades"))).toEqual(slugs(all));
+    expect(slugs(sortProducts([older, { ...newer, createdAt: older.createdAt }], "novedades"))).toEqual(["a", "z"]);
+  });
+  it("combina orden, categoría, nombre y plataforma", () => {
+    const first = { ...sudadera, slug: "primera", createdAt: "2026-01-01T00:00:00Z" };
+    const last = { ...sudadera, slug: "ultima", createdAt: "2026-12-24T00:00:00Z" };
+    const filtered = filterProducts([first, zapatillas, last], { query: "copen", category: "Sudaderas", platform: "hacoo" });
+    expect(slugs(sortProducts(filtered, "novedades"))).toEqual(["ultima", "primera"]);
+  });
+});
 
 describe("Buscar por nombre", () => {
   it("finds the sweatshirt when searching «Copenhagen»", () => {
