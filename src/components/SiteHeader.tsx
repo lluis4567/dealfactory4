@@ -33,9 +33,9 @@ export function SiteHeader() {
           </span>
           <span className="font-display text-base font-bold tracking-tight sm:text-xl">DealFactory4</span>
         </Link>
-        <div className="flex shrink-0 items-center gap-1.5 xl:hidden">
-          <Link to="/productos" className="inline-flex min-h-11 items-center rounded-lg bg-primary px-3 text-xs font-bold text-primary-foreground sm:text-sm">Ver productos</Link>
-          <a href="https://beacons.ai/dealfactory4" target="_blank" rel="noopener noreferrer" aria-label="Beacons" className="grid size-11 shrink-0 place-items-center rounded-lg border bg-card hover:bg-accent hover:text-primary focus-visible:outline-3 focus-visible:outline-ring"><BeaconsIcon className="size-5" /></a>
+        <div className="flex shrink-0 items-center gap-1 xl:hidden">
+          <Link to="/productos" className="inline-flex min-h-11 items-center rounded-lg bg-primary px-3 text-xs font-bold text-primary-foreground sm:text-sm"><span className="sm:hidden">Productos</span><span className="hidden sm:inline">Ver productos</span></Link>
+          <a href="https://beacons.ai/dealfactory4" target="_blank" rel="noopener noreferrer" aria-label="Beacons" className="flex h-11 w-14 shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg border bg-card hover:bg-accent hover:text-primary focus-visible:outline-3 focus-visible:outline-ring"><BeaconsIcon className="size-4" /><span className="text-[10px] font-bold leading-none">Beacons</span></a>
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild><button type="button" aria-label="Abrir menú" className="grid size-11 place-items-center rounded-lg border bg-card hover:bg-accent focus-visible:outline-3 focus-visible:outline-ring"><Menu className="size-5" aria-hidden /></button></DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-64 rounded-xl p-2">

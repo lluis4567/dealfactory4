@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { categoriesWithProducts, filterProducts, sortProducts } from "@/data/catalog-filter";
+import { categoriesWithProducts, filterProducts, hasActiveCatalogSearch, sortProducts } from "@/data/catalog-filter";
 import type { Product } from "@/data/products";
 
 function product(slug: string, title: string, category: string): Product {
@@ -40,6 +40,22 @@ describe("Orden del catálogo", () => {
     const last = { ...sudadera, slug: "ultima", createdAt: "2026-12-24T00:00:00Z" };
     const filtered = filterProducts([first, zapatillas, last], { query: "copen", category: "Sudaderas", platform: "hacoo" });
     expect(slugs(sortProducts(filtered, "novedades"))).toEqual(["ultima", "primera"]);
+  });
+});
+
+describe("Resultados en la portada", () => {
+  const empty = { query: "", category: "", platform: "" as const, onlyNew: false };
+
+  it("no muestra productos sin búsqueda ni filtros", () => {
+    expect(hasActiveCatalogSearch(empty)).toBe(false);
+    expect(hasActiveCatalogSearch({ ...empty, query: "   " })).toBe(false);
+  });
+
+  it("muestra productos al escribir un nombre o elegir un filtro", () => {
+    expect(hasActiveCatalogSearch({ ...empty, query: "gorra" })).toBe(true);
+    expect(hasActiveCatalogSearch({ ...empty, category: "Calzado" })).toBe(true);
+    expect(hasActiveCatalogSearch({ ...empty, platform: "hacoo" })).toBe(true);
+    expect(hasActiveCatalogSearch({ ...empty, onlyNew: true })).toBe(true);
   });
 });
 

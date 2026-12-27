@@ -6,6 +6,16 @@ const AGENT_PLATFORMS: PlatformId[] = ["hipobuy", "oopbuy", "gtbuy", "usfans"];
 
 export type CatalogSort = "novedades" | "nombre-asc" | "nombre-desc";
 
+/** La portada solo enseña productos después de buscar o elegir un filtro. */
+export function hasActiveCatalogSearch({
+  query,
+  category,
+  platform,
+  onlyNew,
+}: { query: string; category: string; platform: CatalogPlatformFilter; onlyNew: boolean }): boolean {
+  return query.trim() !== "" || category !== "" || platform !== "" || onlyNew;
+}
+
 /** Stable ordering; novedades means recently added to this website, not release date. */
 export function sortProducts(products: Product[], order: CatalogSort): Product[] {
   const timestamp = (p: Product) => {

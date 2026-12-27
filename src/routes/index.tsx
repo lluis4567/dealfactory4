@@ -8,7 +8,7 @@ import { AgentRegistration } from "@/components/AgentRegistration";
 import { ProductCard } from "@/components/ProductCard";
 import { TelegramCommunity } from "@/components/TelegramCommunity";
 import { categoriesQuery, productsQuery } from "@/data/catalog.functions";
-import { filterProducts, isNewProduct, sortProducts, today, type CatalogPlatformFilter, type CatalogSort } from "@/data/catalog-filter";
+import { filterProducts, hasActiveCatalogSearch, isNewProduct, sortProducts, today, type CatalogPlatformFilter, type CatalogSort } from "@/data/catalog-filter";
 
 const catalogSearchSchema = z.object({
   q: fallback(z.string(), "").optional(),
@@ -101,7 +101,7 @@ function Index() {
     filterProducts(products, { query: "", category: "", platform }).length;
   const shown = Math.max(PAGE_SIZE, Math.floor(search.mostrar ?? 0));
   const visible = results.slice(0, shown);
-  const filtering = q.trim() !== "" || activeCategory !== "" || activePlatform !== "" || onlyNew;
+  const filtering = hasActiveCatalogSearch({ query: q, category: activeCategory, platform: activePlatform, onlyNew });
 
   // Empty values are dropped so the address stays clean ("/" instead of "/?q=").
   const setSearch = (next: { q?: string; categoria?: string; plataforma?: string; orden?: string; novedades?: string }) =>
@@ -143,7 +143,7 @@ function Index() {
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-4">
             <Link to="/" hash="productos" className="inline-flex min-h-12 items-center gap-8 rounded-lg bg-primary px-5 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/85">
-              Explorar catálogo <ArrowDown className="size-4" aria-hidden />
+              Buscar productos <ArrowDown className="size-4" aria-hidden />
             </Link>
             <Link to="/guia-de-compra" className="inline-flex min-h-12 items-center gap-2 text-sm font-semibold text-ink-foreground hover:text-primary">
               Cómo comprar <ArrowUpRight className="size-4" aria-hidden />
@@ -268,14 +268,21 @@ function Index() {
         </div>
 
         <div className="mb-5 flex items-baseline justify-between">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{filtering ? "Resultados de tu búsqueda" : "Todo el catálogo"}</p>
-          <span className="text-sm text-muted-foreground" aria-live="polite">
-            {results.length} {results.length === 1 ? "producto" : "productos"}
-          </span>
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{filtering ? "Resultados de tu búsqueda" : "Busca en el catálogo"}</p>
+          {filtering && (
+            <span className="text-sm text-muted-foreground" aria-live="polite">
+              {results.length} {results.length === 1 ? "producto" : "productos"}
+            </span>
+          )}
         </div>
-        <p className="mb-5 text-xs text-muted-foreground">«Nuevo»: productos añadidos a la web en los últimos 7 días.</p>
+        {filtering && <p className="mb-5 text-xs text-muted-foreground">«Nuevo»: productos añadidos a la web en los últimos 7 días.</p>}
 
-        {results.length === 0 ? (
+        {!filtering ? (
+          <div className="rounded-2xl border-2 border-dashed px-6 py-10 text-center">
+            <p className="font-display text-lg font-bold">Busca para descubrir productos</p>
+            <p className="mt-2 text-sm text-muted-foreground">Escribe un nombre o elige una plataforma o categoría para ver los resultados.</p>
+          </div>
+        ) : results.length === 0 ? (
           <div className="rounded-2xl border-2 border-dashed px-6 py-14 text-center">
             <p className="font-display text-lg font-bold">No se encontraron productos</p>
             <button
@@ -283,7 +290,7 @@ function Index() {
               onClick={() => setSearch({ q: "", categoria: "", plataforma: "", novedades: "" })}
               className="mt-3 text-sm font-semibold text-primary"
             >
-              Ver todo el catálogo
+              Borrar búsqueda y filtros
             </button>
           </div>
         ) : (
@@ -291,17 +298,9 @@ function Index() {
             {visible.map((p) => (
               <ProductCard key={p.slug} product={p} isNew={isNewProduct(p, now)} />
             ))}
-            {!filtering && visible.length === results.length && (
-              <div className="hidden flex-col items-center justify-center rounded-2xl border-2 border-dashed p-8 text-center sm:flex">
-                <p className="font-display text-lg font-bold">Más productos muy pronto</p>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  Estamos preparando nuevas fichas.
-                </p>
-              </div>
-            )}
           </div>
         )}
-        {visible.length < results.length && (
+        {filtering && visible.length < results.length && (
           <div className="mt-8 flex flex-col items-center gap-3">
             <p className="text-sm text-muted-foreground">
               Mostrando {visible.length} de {results.length} productos
