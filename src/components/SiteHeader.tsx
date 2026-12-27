@@ -1,6 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, ArrowUpRight, Heart } from "lucide-react";
 import { useFavorites } from "@/hooks/use-favorites";
+import { BeaconsIcon } from "@/components/BeaconsIcon";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
 
 const navLinkClass = "inline-flex min-h-11 items-center justify-center rounded-lg border-b-2 border-transparent px-3 py-2 font-bold transition-colors hover:bg-accent hover:text-primary focus-visible:outline-3 focus-visible:outline-ring";
@@ -71,7 +72,14 @@ export function SiteFooter() {
   return (
     <footer className="mt-16 bg-ink text-ink-foreground">
       <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 sm:grid-cols-2 sm:px-6">
-        <div><p className="font-display text-2xl font-extrabold">DealFactory4<span className="text-primary">.</span></p><p className="mt-2 text-xs uppercase tracking-widest text-ink-foreground/60">Encuentra. Elige. Compra.</p><Link to="/canal-telegram" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink-foreground hover:text-primary">Nuestra selección en Telegram <ArrowUpRight className="size-4" aria-hidden /></Link></div>
+        <div>
+          <p className="font-display text-2xl font-extrabold">DealFactory4<span className="text-primary">.</span></p>
+          <p className="mt-2 text-xs uppercase tracking-widest text-ink-foreground/60">Encuentra. Elige. Compra.</p>
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-1">
+            <Link to="/canal-telegram" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink-foreground hover:text-primary">Nuestra selección en Telegram <ArrowUpRight className="size-4" aria-hidden /></Link>
+            <a href="https://beacons.ai/dealfactory4" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink-foreground hover:text-primary"><BeaconsIcon className="size-4" aria-hidden />Beacons</a>
+          </div>
+        </div>
         <p className="max-w-md text-sm leading-relaxed text-ink-foreground/65">
           DealFactory4 es un catálogo de enlaces. Las compras se realizan en las plataformas
           externas.
