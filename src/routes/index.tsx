@@ -155,6 +155,12 @@ function Index() {
 
       <DiscountTutorial />
 
+      <nav aria-label="Descubrir productos" className="mb-5 flex flex-wrap gap-x-5 text-sm font-bold">
+        <Link to="/categorias" className="inline-flex min-h-11 items-center gap-2 hover:text-primary">Categorías <ArrowUpRight className="size-4" aria-hidden /></Link>
+        <Link to="/colecciones" className="inline-flex min-h-11 items-center gap-2 hover:text-primary">Colecciones <ArrowUpRight className="size-4" aria-hidden /></Link>
+        <Link to="/novedades" className="inline-flex min-h-11 items-center gap-2 hover:text-primary">Novedades <ArrowUpRight className="size-4" aria-hidden /></Link>
+      </nav>
+
       <div className="mb-8 grid grid-cols-3 gap-2 border-y py-3 sm:gap-4">
         {[
           ["01", "Encuentra tu estilo", "Explora y filtra el catálogo."],

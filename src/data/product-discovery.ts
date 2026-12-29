@@ -5,8 +5,11 @@ import type { Product } from "@/data/products";
 export function similarProducts(all: Product[], current: Product, limit = 4): Product[] {
   const firstWord = (p: Product) => normalizeText(p.title).split(/\s+/)[0] ?? "";
   const type = firstWord(current);
+  const words = (p: Product) => new Set(normalizeText(p.title).split(/\s+/).filter((w) => w.length > 2 && !w.includes("⭐") && !["para", "con", "los", "las", "varios", "modelos"].includes(w)));
+  const currentWords = words(current);
+  const overlap = (p: Product) => [...words(p)].filter((w) => currentWords.has(w)).length;
   return sortProducts(all.filter((p) => p.slug !== current.slug && p.category === current.category), "novedades")
-    .sort((a, b) => Number(firstWord(b) === type) - Number(firstWord(a) === type))
+    .sort((a, b) => Number(firstWord(b) === type) - Number(firstWord(a) === type) || overlap(b) - overlap(a))
     .slice(0, limit);
 }
 

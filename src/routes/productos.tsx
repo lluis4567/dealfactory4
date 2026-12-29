@@ -114,6 +114,9 @@ function ProductsPage() {
         ))}
       </div>
       <p className="mt-3 text-xs text-muted-foreground">Imágenes de ambiente. Las fotos de cada artículo están en su ficha.</p>
+      <nav aria-label="Más formas de explorar" className="mt-8 grid gap-3 sm:grid-cols-3">
+        {[{ to: "/categorias", title: "Por categoría", text: "Ve al tipo de prenda o accesorio que buscas." }, { to: "/colecciones", title: "Colecciones", text: "Selecciones por temática y plataformas." }, { to: "/novedades", title: "Novedades", text: "Lo añadido a la web en los últimos 7 días." }].map((item) => <Link key={item.to} to={item.to} className="rounded-xl border bg-card p-5 hover:border-primary"><h2 className="flex items-center justify-between gap-3 text-lg font-bold">{item.title}<ArrowUpRight className="size-5 text-primary" aria-hidden /></h2><p className="mt-2 text-sm text-muted-foreground">{item.text}</p></Link>)}
+      </nav>
       <TelegramCommunity />
     </main>
   );

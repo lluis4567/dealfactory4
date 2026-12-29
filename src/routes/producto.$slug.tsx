@@ -6,6 +6,7 @@ import { ProductGallery } from "@/components/ProductGallery";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductShare } from "@/components/ProductShare";
 import { productQuery, productsQuery } from "@/data/catalog.functions";
+import { categorySlug } from "@/data/catalog-sections";
 import { isNewProduct, today } from "@/data/catalog-filter";
 import { catalogDate, samePlatformProducts, similarProducts } from "@/data/product-discovery";
 import { getPromoCode, PLATFORMS, PROMO_NOTE } from "@/data/products";
@@ -87,12 +88,15 @@ function ProductPage() {
   const now = today();
 
   return (
-    <main className="mx-auto max-w-6xl px-4 sm:px-6">
+    <main className="mx-auto max-w-6xl px-4 pb-24 sm:px-6 lg:pb-0">
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t bg-background/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
+        <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3"><p className="truncate text-sm font-bold">{product.title}</p><a href="#comprar-producto" className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-bold text-primary-foreground" onClick={() => document.getElementById("comprar-producto")?.focus({ preventScroll: true })}>Dónde comprar <ArrowUpRight className="size-4" aria-hidden /></a></div>
+      </div>
       <nav aria-label="Ruta del producto" className="mt-6 text-sm text-muted-foreground">
         <ol className="flex flex-wrap items-center gap-x-2 gap-y-2">
           <li><Link to="/" className="hover:text-primary">Inicio</Link></li>
           <li aria-hidden><ChevronRight className="size-4" /></li>
-          <li><Link to="/" search={{ categoria: product.category }} hash="productos" className="font-semibold hover:text-primary">{product.category}</Link></li>
+          <li><Link to="/categoria/$slug" params={{ slug: categorySlug(product.category) }} className="font-semibold hover:text-primary">{product.category}</Link></li>
           <li aria-hidden><ChevronRight className="size-4" /></li>
           <li aria-current="page" className="text-foreground">{product.title}</li>
         </ol>
@@ -113,12 +117,12 @@ function ProductPage() {
             withLabel
             className="-mt-2 min-h-11 self-start rounded-lg border bg-card px-4 text-sm font-semibold hover:border-primary hover:text-primary"
           />
-          <PlatformLinks product={product} />
+          <div id="comprar-producto" className="scroll-mt-28" tabIndex={-1}><PlatformLinks product={product} /></div>
           <section aria-label="Detalles del producto" className="border-t pt-5">
             <h2 className="mb-3 text-lg font-bold">Los detalles</h2>
             <p className="text-sm leading-relaxed text-muted-foreground">{product.description}</p>
             <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-3 rounded-xl bg-secondary/50 p-4 text-xs sm:text-sm">
-              <dt className="text-muted-foreground">Categoría</dt><dd><Link to="/" search={{ categoria: product.category }} hash="productos" className="font-semibold underline underline-offset-4 hover:text-primary">{product.category}</Link></dd>
+              <dt className="text-muted-foreground">Categoría</dt><dd><Link to="/categoria/$slug" params={{ slug: categorySlug(product.category) }} className="font-semibold underline underline-offset-4 hover:text-primary">{product.category}</Link></dd>
               <dt className="text-muted-foreground">Disponible en</dt><dd className="font-semibold">{product.links.map((l) => PLATFORMS[l.platform].name).join(" · ")}</dd>
               <dt className="text-muted-foreground">Fotos</dt><dd>{product.images.length}</dd>
               {added && <><dt className="text-muted-foreground">Añadido a la web</dt><dd>{added}</dd></>}
@@ -149,7 +153,7 @@ function ProductPage() {
 
       {related.length > 0 && (
         <section aria-labelledby="relacionados" className="mt-16">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3"><div><p className="eyebrow mb-2 text-muted-foreground">Sigue descubriendo</p><h2 id="relacionados" className="border-l-4 border-primary pl-4 text-2xl font-extrabold sm:text-3xl">Más productos parecidos</h2><p className="mt-2 text-sm text-muted-foreground">Más opciones de {product.category.toLocaleLowerCase("es")}.</p></div><Link to="/" search={{ categoria: product.category }} hash="productos" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold hover:text-primary">Ver toda la categoría <ArrowUpRight className="size-4" aria-hidden /></Link></div>
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3"><div><p className="eyebrow mb-2 text-muted-foreground">Sigue descubriendo</p><h2 id="relacionados" className="border-l-4 border-primary pl-4 text-2xl font-extrabold sm:text-3xl">Más productos parecidos</h2><p className="mt-2 text-sm text-muted-foreground">Más opciones de {product.category.toLocaleLowerCase("es")}.</p></div><Link to="/categoria/$slug" params={{ slug: categorySlug(product.category) }} className="inline-flex min-h-11 items-center gap-2 text-sm font-bold hover:text-primary">Ver toda la categoría <ArrowUpRight className="size-4" aria-hidden /></Link></div>
           <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {related.map((p) => (
               <ProductCard key={p.slug} product={p} isNew={isNewProduct(p, now)} />
@@ -161,7 +165,7 @@ function ProductPage() {
       {platformRelated.length > 0 && <section aria-labelledby="misma-plataforma" className="mt-12"><h2 id="misma-plataforma" className="mb-2 text-2xl font-extrabold sm:text-3xl">En las mismas plataformas</h2><p className="mb-6 text-sm text-muted-foreground">Otros productos con al menos una plataforma de compra en común, sin repetir los de arriba.</p><div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">{platformRelated.map((p) => <ProductCard key={p.slug} product={p} isNew={isNewProduct(p, now)} />)}</div></section>}
 
       <section aria-labelledby="novedades-telegram" className="mt-12 rounded-2xl bg-ink p-6 text-ink-foreground sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-8"><div><p className="eyebrow mb-3 flex items-center gap-2 text-primary"><Send className="size-4" aria-hidden /> La selección continúa</p><h2 id="novedades-telegram" className="text-2xl font-extrabold">Tu próximo descubrimiento, en Telegram.</h2><p className="mt-2 max-w-xl text-sm text-ink-foreground/70">Fotos y enlaces de Hacoo y Yepexpress en nuestro canal. Únete para seguir descubriendo productos.</p></div><a href="https://t.me/DealFactory4" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-12 shrink-0 items-center gap-3 rounded-lg bg-primary px-5 text-sm font-bold text-primary-foreground hover:bg-primary/85 sm:mt-0">Unirme al canal <ArrowUpRight className="size-4" aria-hidden /></a></section>
-      <Link to="/" search={{ categoria: product.category }} hash="productos" className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-primary"><ArrowLeft className="size-4" aria-hidden /> Seguir explorando {product.category.toLocaleLowerCase("es")}</Link>
+      <Link to="/categoria/$slug" params={{ slug: categorySlug(product.category) }} className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-primary"><ArrowLeft className="size-4" aria-hidden /> Seguir explorando {product.category.toLocaleLowerCase("es")}</Link>
     </main>
   );
 }

@@ -26,3 +26,7 @@
 - [x] Adaptar las fichas con datos confirmados, navegación por categoría y pasos de compra.
 - [x] Añadir recomendaciones diferenciadas, fotos ampliables y acceso al canal al final de las fichas.
 - [x] Comprobar fichas, filtros y galería en ordenador y móvil y ejecutar pruebas.
+
+- [x] Crear páginas de categorías, colecciones y novedades con filtros y navegación visible.
+- [x] Facilitar compra en móvil y afinar recomendaciones sin inventar características.
+- [x] Comprobar nuevas páginas, enlaces y filtros en móvil y ordenador y ejecutar pruebas.

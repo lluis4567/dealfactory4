@@ -11,11 +11,16 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CanalTelegramRouteImport } from './routes/canal-telegram'
+import { Route as CategoriasRouteImport } from './routes/categorias'
+import { Route as ColeccionesRouteImport } from './routes/colecciones'
 import { Route as FavoritosRouteImport } from './routes/favoritos'
 import { Route as GuiaDeCompraRouteImport } from './routes/guia-de-compra'
 import { Route as HacooRouteImport } from './routes/hacoo'
+import { Route as NovedadesRouteImport } from './routes/novedades'
 import { Route as ProductosRouteImport } from './routes/productos'
 import { Route as QuienesSomosRouteImport } from './routes/quienes-somos'
+import { Route as CategoriaSlugRouteImport } from './routes/categoria.$slug'
+import { Route as ColeccionSlugRouteImport } from './routes/coleccion.$slug'
 import { Route as ProductoSlugRouteImport } from './routes/producto.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -26,6 +31,16 @@ const IndexRoute = IndexRouteImport.update({
 const CanalTelegramRoute = CanalTelegramRouteImport.update({
   id: '/canal-telegram',
   path: '/canal-telegram',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategoriasRoute = CategoriasRouteImport.update({
+  id: '/categorias',
+  path: '/categorias',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ColeccionesRoute = ColeccionesRouteImport.update({
+  id: '/colecciones',
+  path: '/colecciones',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FavoritosRoute = FavoritosRouteImport.update({
@@ -43,6 +58,11 @@ const HacooRoute = HacooRouteImport.update({
   path: '/hacoo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NovedadesRoute = NovedadesRouteImport.update({
+  id: '/novedades',
+  path: '/novedades',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductosRoute = ProductosRouteImport.update({
   id: '/productos',
   path: '/productos',
@@ -51,6 +71,16 @@ const ProductosRoute = ProductosRouteImport.update({
 const QuienesSomosRoute = QuienesSomosRouteImport.update({
   id: '/quienes-somos',
   path: '/quienes-somos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategoriaSlugRoute = CategoriaSlugRouteImport.update({
+  id: '/categoria/$slug',
+  path: '/categoria/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ColeccionSlugRoute = ColeccionSlugRouteImport.update({
+  id: '/coleccion/$slug',
+  path: '/coleccion/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductoSlugRoute = ProductoSlugRouteImport.update({
@@ -62,32 +92,47 @@ const ProductoSlugRoute = ProductoSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/canal-telegram': typeof CanalTelegramRoute
+  '/categorias': typeof CategoriasRoute
+  '/colecciones': typeof ColeccionesRoute
   '/favoritos': typeof FavoritosRoute
   '/guia-de-compra': typeof GuiaDeCompraRoute
   '/hacoo': typeof HacooRoute
+  '/novedades': typeof NovedadesRoute
   '/productos': typeof ProductosRoute
   '/quienes-somos': typeof QuienesSomosRoute
+  '/categoria/$slug': typeof CategoriaSlugRoute
+  '/coleccion/$slug': typeof ColeccionSlugRoute
   '/producto/$slug': typeof ProductoSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/canal-telegram': typeof CanalTelegramRoute
+  '/categorias': typeof CategoriasRoute
+  '/colecciones': typeof ColeccionesRoute
   '/favoritos': typeof FavoritosRoute
   '/guia-de-compra': typeof GuiaDeCompraRoute
   '/hacoo': typeof HacooRoute
+  '/novedades': typeof NovedadesRoute
   '/productos': typeof ProductosRoute
   '/quienes-somos': typeof QuienesSomosRoute
+  '/categoria/$slug': typeof CategoriaSlugRoute
+  '/coleccion/$slug': typeof ColeccionSlugRoute
   '/producto/$slug': typeof ProductoSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/canal-telegram': typeof CanalTelegramRoute
+  '/categorias': typeof CategoriasRoute
+  '/colecciones': typeof ColeccionesRoute
   '/favoritos': typeof FavoritosRoute
   '/guia-de-compra': typeof GuiaDeCompraRoute
   '/hacoo': typeof HacooRoute
+  '/novedades': typeof NovedadesRoute
   '/productos': typeof ProductosRoute
   '/quienes-somos': typeof QuienesSomosRoute
+  '/categoria/$slug': typeof CategoriaSlugRoute
+  '/coleccion/$slug': typeof ColeccionSlugRoute
   '/producto/$slug': typeof ProductoSlugRoute
 }
 export interface FileRouteTypes {
@@ -95,42 +140,62 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/canal-telegram'
+    | '/categorias'
+    | '/colecciones'
     | '/favoritos'
     | '/guia-de-compra'
     | '/hacoo'
+    | '/novedades'
     | '/productos'
     | '/quienes-somos'
+    | '/categoria/$slug'
+    | '/coleccion/$slug'
     | '/producto/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/canal-telegram'
+    | '/categorias'
+    | '/colecciones'
     | '/favoritos'
     | '/guia-de-compra'
     | '/hacoo'
+    | '/novedades'
     | '/productos'
     | '/quienes-somos'
+    | '/categoria/$slug'
+    | '/coleccion/$slug'
     | '/producto/$slug'
   id:
     | '__root__'
     | '/'
     | '/canal-telegram'
+    | '/categorias'
+    | '/colecciones'
     | '/favoritos'
     | '/guia-de-compra'
     | '/hacoo'
+    | '/novedades'
     | '/productos'
     | '/quienes-somos'
+    | '/categoria/$slug'
+    | '/coleccion/$slug'
     | '/producto/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CanalTelegramRoute: typeof CanalTelegramRoute
+  CategoriasRoute: typeof CategoriasRoute
+  ColeccionesRoute: typeof ColeccionesRoute
   FavoritosRoute: typeof FavoritosRoute
   GuiaDeCompraRoute: typeof GuiaDeCompraRoute
   HacooRoute: typeof HacooRoute
+  NovedadesRoute: typeof NovedadesRoute
   ProductosRoute: typeof ProductosRoute
   QuienesSomosRoute: typeof QuienesSomosRoute
+  CategoriaSlugRoute: typeof CategoriaSlugRoute
+  ColeccionSlugRoute: typeof ColeccionSlugRoute
   ProductoSlugRoute: typeof ProductoSlugRoute
 }
 
@@ -148,6 +213,20 @@ declare module '@tanstack/react-router' {
       path: '/canal-telegram'
       fullPath: '/canal-telegram'
       preLoaderRoute: typeof CanalTelegramRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/categorias': {
+      id: '/categorias'
+      path: '/categorias'
+      fullPath: '/categorias'
+      preLoaderRoute: typeof CategoriasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/colecciones': {
+      id: '/colecciones'
+      path: '/colecciones'
+      fullPath: '/colecciones'
+      preLoaderRoute: typeof ColeccionesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/favoritos': {
@@ -171,6 +250,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HacooRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/novedades': {
+      id: '/novedades'
+      path: '/novedades'
+      fullPath: '/novedades'
+      preLoaderRoute: typeof NovedadesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/productos': {
       id: '/productos'
       path: '/productos'
@@ -183,6 +269,20 @@ declare module '@tanstack/react-router' {
       path: '/quienes-somos'
       fullPath: '/quienes-somos'
       preLoaderRoute: typeof QuienesSomosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/categoria/$slug': {
+      id: '/categoria/$slug'
+      path: '/categoria/$slug'
+      fullPath: '/categoria/$slug'
+      preLoaderRoute: typeof CategoriaSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/coleccion/$slug': {
+      id: '/coleccion/$slug'
+      path: '/coleccion/$slug'
+      fullPath: '/coleccion/$slug'
+      preLoaderRoute: typeof ColeccionSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/producto/$slug': {
@@ -198,11 +298,16 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CanalTelegramRoute: CanalTelegramRoute,
+  CategoriasRoute: CategoriasRoute,
+  ColeccionesRoute: ColeccionesRoute,
   FavoritosRoute: FavoritosRoute,
   GuiaDeCompraRoute: GuiaDeCompraRoute,
   HacooRoute: HacooRoute,
+  NovedadesRoute: NovedadesRoute,
   ProductosRoute: ProductosRoute,
   QuienesSomosRoute: QuienesSomosRoute,
+  CategoriaSlugRoute: CategoriaSlugRoute,
+  ColeccionSlugRoute: ColeccionSlugRoute,
   ProductoSlugRoute: ProductoSlugRoute,
 }
 export const routeTree = rootRouteImport
