@@ -322,7 +322,7 @@ function Index() {
         )}
       </section>
 
-      <TelegramCommunity />
+      <TelegramCommunity prominentBeacons />
       <div className="mt-14 border-t pt-2"><AgentRegistration /></div>
     </main>
   );
