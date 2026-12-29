@@ -3,6 +3,7 @@ import { Link, createFileRoute, useNavigate, useRouter } from "@tanstack/react-r
 import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import { ArrowDown, ArrowUpRight, Search, X } from "lucide-react";
 import { z } from "zod";
+import portada from "@/assets/catalog/portada-urbana.webp.asset.json";
 import { DiscountTutorial } from "@/components/DiscountTutorial";
 import { AgentRegistration } from "@/components/AgentRegistration";
 import { ProductCard } from "@/components/ProductCard";
@@ -129,28 +130,26 @@ function Index() {
 
   return (
     <main className="mx-auto max-w-6xl px-4 sm:px-6">
-      <section className="catalog-intro relative my-4 overflow-hidden rounded-2xl bg-ink px-5 py-7 text-ink-foreground sm:my-6 sm:px-8 sm:py-9">
-        <div className="relative z-10 max-w-3xl">
-          <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-ink-foreground/75">
-            <span className="size-2 rounded-full bg-primary" /> Tu próxima selección
-          </p>
-          <h1 className="text-4xl font-extrabold uppercase leading-[0.98] tracking-[-0.045em] sm:text-6xl">
-            Tu estilo.<br />
-            <span className="text-primary">Tú eliges dónde.</span>
-          </h1>
-          <p className="mt-4 max-w-lg text-sm leading-relaxed text-ink-foreground/70">
-            Moda, calzado y accesorios. Descubre tu próxima selección y elige dónde comprarla.
-          </p>
-          <div className="mt-5 flex flex-wrap items-center gap-4">
-            <Link to="/" hash="productos" className="inline-flex min-h-12 items-center gap-8 rounded-lg bg-primary px-5 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/85">
-              Buscar productos <ArrowDown className="size-4" aria-hidden />
-            </Link>
-            <Link to="/guia-de-compra" className="inline-flex min-h-12 items-center gap-2 text-sm font-semibold text-ink-foreground hover:text-primary">
-              Cómo comprar <ArrowUpRight className="size-4" aria-hidden />
-            </Link>
+      <section aria-labelledby="portada-titulo" className="relative isolate my-4 overflow-hidden rounded-2xl bg-ink text-ink-foreground sm:my-6 sm:rounded-3xl">
+        <div className="grid lg:min-h-[510px] lg:grid-cols-[1.05fr_1fr]">
+          <div className="relative z-10 flex flex-col justify-center px-6 pt-8 pb-7 sm:px-10 sm:py-12">
+            <p className="mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.22em] text-ink-foreground/70 sm:text-xs"><span className="h-px w-8 bg-primary" /> Moda. Calzado. Accesorios.</p>
+            <h1 id="portada-titulo" className="text-[clamp(3rem,6.4vw,5.4rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.055em]">Tu estilo.<br /><span className="text-primary">Tus reglas.</span></h1>
+            <p className="mt-6 max-w-sm text-sm leading-relaxed text-ink-foreground/70 sm:text-base">Encuentra tu próxima selección.<br />Tú eliges el producto y dónde comprarlo.</p>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <Link to="/" hash="productos" className="inline-flex min-h-13 items-center gap-5 rounded-lg bg-primary px-5 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:outline-3 focus-visible:outline-ring">Buscar productos <ArrowDown className="size-4" aria-hidden /></Link>
+              <Link to="/productos" className="inline-flex min-h-12 items-center gap-2 text-sm font-semibold text-ink-foreground hover:text-primary">Elegir catálogo <ArrowUpRight className="size-4" aria-hidden /></Link>
+            </div>
+            <p className="mt-7 text-[10px] font-semibold uppercase tracking-[0.13em] text-ink-foreground/50">Hacoo · Yepexpress · Agentes chinos</p>
+          </div>
+          <div className="relative min-h-[235px] overflow-hidden sm:min-h-[310px] lg:min-h-full">
+            <img src={portada.url} alt="Selección editorial de prendas y accesorios urbanos sin marcas" width={1152} height={1440} fetchPriority="high" className="absolute inset-0 size-full object-cover object-[center_65%]" />
+            <div aria-hidden className="absolute inset-0 bg-linear-to-t from-ink/65 via-transparent to-transparent lg:bg-linear-to-r lg:from-ink lg:via-ink/10 lg:to-transparent" />
+            <span aria-hidden className="absolute top-4 right-5 text-[10px] font-bold uppercase tracking-[0.2em] text-ink-foreground/70 sm:top-6 sm:right-7">DealFactory4 / Selección urbana</span>
+            <div className="absolute right-5 bottom-5 left-5 flex items-end justify-between gap-4 sm:right-7 sm:bottom-7 sm:left-7"><p className="max-w-40 text-xs font-semibold leading-relaxed text-ink-foreground/80">Encuentra.<br />Elige. Compra.</p><span aria-hidden className="font-display text-6xl font-extrabold leading-none tracking-tighter text-ink-foreground/70 sm:text-7xl">04<span className="text-primary">.</span></span></div>
           </div>
         </div>
-        <span aria-hidden className="absolute right-6 bottom-0 hidden select-none font-display text-[13rem] font-extrabold leading-none tracking-tighter text-ink-foreground/5 lg:block">04</span>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-ink-foreground/10 px-6 py-3 text-[10px] font-semibold text-ink-foreground/60 sm:px-10 sm:text-xs"><span>Un catálogo. Tú eliges dónde comprar.</span><span>Imagen de ambiente · Descubre los productos en sus fichas.</span></div>
       </section>
 
       <DiscountTutorial />
