@@ -131,22 +131,22 @@ function Index() {
   return (
     <main className="mx-auto max-w-6xl px-4 sm:px-6">
       <section aria-labelledby="portada-titulo" className="relative isolate my-4 overflow-hidden rounded-2xl bg-ink text-ink-foreground sm:my-6 sm:rounded-3xl">
-        <div className="grid lg:min-h-[510px] lg:grid-cols-[1.05fr_1fr]">
-          <div className="relative z-10 flex flex-col justify-center px-6 pt-8 pb-7 sm:px-10 sm:py-12">
-            <p className="mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.22em] text-ink-foreground/70 sm:text-xs"><span className="h-px w-8 bg-primary" /> Moda. Calzado. Accesorios.</p>
-            <h1 id="portada-titulo" className="text-[clamp(3rem,6.4vw,5.4rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.055em]">Tu estilo.<br /><span className="text-primary">Tus reglas.</span></h1>
-            <p className="mt-6 max-w-sm text-sm leading-relaxed text-ink-foreground/70 sm:text-base">Encuentra tu próxima selección.<br />Tú eliges el producto y dónde comprarlo.</p>
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
+        <div className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,0.65fr)] md:items-center md:gap-6 md:py-7 md:pr-7 lg:gap-10 lg:py-8 lg:pr-8">
+          <div className="relative z-10 flex flex-col justify-center px-6 pt-8 pb-7 sm:px-10 sm:py-12 md:py-2 md:pr-0">
+            <p className="mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.22em] text-ink-foreground/70 sm:text-xs md:mb-4"><span className="h-px w-8 bg-primary" /> Moda. Calzado. Accesorios.</p>
+            <h1 id="portada-titulo" className="text-[clamp(3rem,6.4vw,5.4rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.055em] md:text-[clamp(2.75rem,4.5vw,3.5rem)]">Tu estilo.<br /><span className="text-primary">Tus reglas.</span></h1>
+            <p className="mt-6 max-w-sm text-sm leading-relaxed text-ink-foreground/70 sm:text-base md:mt-4 md:text-sm">Encuentra tu próxima selección.<br />Tú eliges el producto y dónde comprarlo.</p>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 md:mt-5 md:gap-x-4">
               <Link to="/" hash="productos" className="inline-flex min-h-13 items-center gap-5 rounded-lg bg-primary px-5 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:outline-3 focus-visible:outline-ring">Buscar productos <ArrowDown className="size-4" aria-hidden /></Link>
               <Link to="/productos" className="inline-flex min-h-12 items-center gap-2 text-sm font-semibold text-ink-foreground hover:text-primary">Elegir catálogo <ArrowUpRight className="size-4" aria-hidden /></Link>
             </div>
-            <p className="mt-7 text-[10px] font-semibold uppercase tracking-[0.13em] text-ink-foreground/50">Hacoo · Yepexpress · Agentes chinos</p>
+            <p className="mt-7 text-[10px] font-semibold uppercase tracking-[0.13em] text-ink-foreground/50 md:mt-4">Hacoo · Yepexpress · Agentes chinos</p>
           </div>
-          <div className="relative min-h-[235px] overflow-hidden sm:min-h-[310px] lg:min-h-full">
+          <div className="relative min-h-[235px] overflow-hidden sm:min-h-[310px] md:h-[290px] md:min-h-0 md:rounded-xl lg:h-[310px]">
             <img src={portada.url} alt="Selección editorial de prendas y accesorios urbanos sin marcas" width={1152} height={1440} fetchPriority="high" className="absolute inset-0 size-full object-cover object-[center_65%]" />
-            <div aria-hidden className="absolute inset-0 bg-linear-to-t from-ink/65 via-transparent to-transparent lg:bg-linear-to-r lg:from-ink lg:via-ink/10 lg:to-transparent" />
-            <span aria-hidden className="absolute top-4 right-5 text-[10px] font-bold uppercase tracking-[0.2em] text-ink-foreground/70 sm:top-6 sm:right-7">DealFactory4 / Selección urbana</span>
-            <div className="absolute right-5 bottom-5 left-5 flex items-end justify-between gap-4 sm:right-7 sm:bottom-7 sm:left-7"><p className="max-w-40 text-xs font-semibold leading-relaxed text-ink-foreground/80">Encuentra.<br />Elige. Compra.</p><span aria-hidden className="font-display text-6xl font-extrabold leading-none tracking-tighter text-ink-foreground/70 sm:text-7xl">04<span className="text-primary">.</span></span></div>
+            <div aria-hidden className="absolute inset-0 bg-linear-to-t from-ink/65 via-transparent to-transparent md:hidden" />
+            <span aria-hidden className="absolute top-4 right-5 text-[10px] font-bold uppercase tracking-[0.2em] text-ink-foreground/70 sm:top-6 sm:right-7 md:hidden">DealFactory4 / Selección urbana</span>
+            <div className="absolute right-5 bottom-5 left-5 flex items-end justify-between gap-4 sm:right-7 sm:bottom-7 sm:left-7 md:hidden"><p className="max-w-40 text-xs font-semibold leading-relaxed text-ink-foreground/80">Encuentra.<br />Elige. Compra.</p><span aria-hidden className="font-display text-6xl font-extrabold leading-none tracking-tighter text-ink-foreground/70 sm:text-7xl">04<span className="text-primary">.</span></span></div>
           </div>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-ink-foreground/10 px-6 py-3 text-[10px] font-semibold text-ink-foreground/60 sm:px-10 sm:text-xs"><span>Un catálogo. Tú eliges dónde comprar.</span><span>Imagen de ambiente · Descubre los productos en sus fichas.</span></div>
