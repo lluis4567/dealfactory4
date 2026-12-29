@@ -22,3 +22,7 @@
 - [x] Comprobar nueva estética, navegación, vídeos y filtros en móvil y ordenador.
 
 - [x] Favoritos, filtro de plataforma visible, etiqueta y filtro de novedades y vista previa al compartir, comprobados en móvil y ordenador.
+
+- [x] Adaptar las fichas con datos confirmados, navegación por categoría y pasos de compra.
+- [x] Añadir recomendaciones diferenciadas, fotos ampliables y acceso al canal al final de las fichas.
+- [x] Comprobar fichas, filtros y galería en ordenador y móvil y ejecutar pruebas.
